@@ -11432,11 +11432,18 @@ MenuScreen:
 LevelSelect2P_Main:
 	move.b	#VintID_Menu,(Vint_routine).w
 	bsr.w	WaitForVint
+	; Only redraw when the selection moves. AMPS runs in V-Int, so this
+	; redraw can spill into the visible frame and flash the selected box.
+	move.b	(Ctrl_1_Press).w,d0
+	or.b	(Ctrl_2_Press).w,d0
+	andi.b	#button_up_mask|button_down_mask|button_left_mask|button_right_mask,d0
+	beq.s	+
 	move	#$2700,sr
 	bsr.w	ClearOld2PLevSelSelection
 	bsr.w	LevelSelect2P_Controls
 	bsr.w	Update2PLevSelSelection
 	move	#$2300,sr
++
 	lea	(Anim_SonicMilesBG).l,a2
 	jsrto	(Dynamic_Normal).l, JmpTo2_Dynamic_Normal
 	move.b	(Ctrl_1_Press).w,d0
