@@ -3634,8 +3634,8 @@ SegaScreen:
 	move.w	#make_art_tile(ArtTile_VRAM_Start,0,0),d0
 	bsr.w	EniDec
 	lea	(Chunk_Table).l,a1
-	move.l	#vdpComm(VRAM_SegaScr_Plane_B_Name_Table-10,VRAM,WRITE),d0
-	moveq	#$27+10,d1		; 40 cells wide
+	move.l	#vdpComm(VRAM_SegaScr_Plane_B_Name_Table,VRAM,WRITE),d0
+	moveq	#$27,d1		; 40 cells wide
 	moveq	#$1B,d2		; 28 cells tall
 	bsr.w	PlaneMapToVRAM_H80_Sega
 	;tst.b	(Graphics_Flags).w ; are we on a Japanese Mega Drive?
@@ -3924,7 +3924,7 @@ TitleScreen:
 	move.w	#make_art_tile(ArtTile_ArtNem_Title,3,1),d0
 	bsr.w	EniDec
 
-	lea	(Chunk_Table+$858+46+$AC).l,a1
+	lea	(Chunk_Table+$858).l,a1
 	lea	(CopyrightText).l,a2
 
 	moveq	#bytesToWcnt(CopyrightText_End-CopyrightText),d6
@@ -3933,7 +3933,7 @@ TitleScreen:
 
 	lea	(Chunk_Table).l,a1
 	move.l	#vdpComm(VRAM_TtlScr_Plane_A_Name_Table,VRAM,WRITE),d0
-	moveq	#$2B,d1
+	moveq	#$27,d1
 	moveq	#$1B,d2
 	jsrto	(PlaneMapToVRAM_H40).l, PlaneMapToVRAM_H40
 
@@ -4044,10 +4044,6 @@ TitleScreen_Loop:
 TitleScreen_CheckIfChose2P:
 	subq.b	#1,d0
 	bne.s	TitleScreen_ChoseOptions
-
-	; REMOVE THIS ONCE 2P IS READY
-	sfx		sfx_Error
-	bra.w	TitleScreen_Loop
 
 	moveq	#1,d1
 	move.w	d1,(Two_player_mode_copy).w
@@ -4528,9 +4524,9 @@ Level_ChkWater:
 	tst.b	(Water_flag).w	; does level have water?
 	beq.s	+	; if not, branch
 	move.l	#Obj_WaterSurface,(WaterSurface1+id).w ; load Obj_WaterSurface (water surface) at $FFFFB380
-	move.w	#$60-40,(WaterSurface1+x_pos).w ; set horizontal offset
+	move.w	#$60,(WaterSurface1+x_pos).w ; set horizontal offset
 	move.l	#Obj_WaterSurface,(WaterSurface2+id).w ; load Obj_WaterSurface (water surface) at $FFFFB3C0
-	move.w	#$120-40,(WaterSurface2+x_pos).w ; set different horizontal offset
+	move.w	#$120,(WaterSurface2+x_pos).w ; set different horizontal offset
 +
 	cmpi.b	#chemical_plant_zone,(Current_Zone).w	; check if zone == CPZ
 	bne.s	+			; branch if not
@@ -11341,7 +11337,7 @@ MenuScreen:
 
 	clearRAM Sprite_Table_Input,Sprite_Table_Input_End
 	clearRAM Object_RAM,Object_RAM_End
-	fillRAM #-40,Horiz_Scroll_Buf,Horiz_Scroll_Buf_End
+	clearRAM Horiz_Scroll_Buf,Horiz_Scroll_Buf_End
 
 	; load background + graphics of font/LevSelPics
 	ResetDMAQueue
@@ -11360,8 +11356,8 @@ MenuScreen:
 	bsr.w	EniDec
 	lea	(Chunk_Table).l,a1
 	move.l	#vdpComm(VRAM_Plane_B_Name_Table,VRAM,WRITE),d0
-	moveq	#$27+10,d1
-	moveq	#$1B+4,d2
+	moveq	#$27,d1
+	moveq	#$1B,d2
 	jsrto	(PlaneMapToVRAM_H40).l, JmpTo_PlaneMapToVRAM_H40	; fullscreen background
 
 	cmpi.b	#GameModeID_OptionsMenu,(Game_Mode).w	; options menu?
@@ -13372,7 +13368,7 @@ Obj_EndingClouds_Init:
 	beq.s	+
 	andi.w	#$FF,d1
 	move.w	d1,y_pos(a0)
-	move.w	#$150+40+16,x_pos(a0)
+	move.w	#$150,x_pos(a0)
 	rts
 ; ===========================================================================
 +
@@ -13406,10 +13402,8 @@ loc_AA8A:
 	jsrto	(ObjectMove).l, JmpTo2_ObjectMove
 	tst.b	(CutScene+objoff_34).w
 	beq.s	++
-	cmpi.w	#-$20-40,x_pos(a0)
-	bge.w	+
-	move.w	#$150+40+16,x_pos(a0)
-+
+	cmpi.w	#-$20,x_pos(a0)
+	blt.w	JmpTo3_DeleteObject
 	jmpto	(DisplaySprite).l, JmpTo5_DisplaySprite
 ; ===========================================================================
 +
@@ -13442,7 +13436,7 @@ Obj_EndingBird_Init:
 	move.l	d0,(RNG_seed).w
 	move.l	d0,d1
 	andi.w	#$7F,d0
-	move.w	#-$A0-40,d2
+	move.w	#-$A0,d2
 	add.w	d0,d2
 	move.w	d2,x_pos(a0)
 	ror.l	#3,d1
@@ -14595,8 +14589,6 @@ SwScrl_EHZ:
 
 	asr.w	#6,d0
 
-	subi.w	#40,d0
-
 	moveq	#58-1,d1			; NAT: Num of scanlines, instead of bytes
 -	move.l	d0,(a1)+
 	dbf	d1,-
@@ -14743,7 +14735,6 @@ sub_C71A:
 
 	move.w	d2,d0
 	asr.w	#6,d0
-	subi.w	#40,d0
 
 	move.w	#bytesToLcnt($74),d1
 -	move.l	d0,(a1)+
@@ -16210,7 +16201,6 @@ SwScrl_DEZ:
 	bsr.w	SetHorizVertiScrollFlagsBG
 	move.w	(Camera_BG_Y_pos).w,(Vscroll_Factor_BG).w
 	move.w	(Camera_X_pos).w,d4
-	addi.w	#40,d4
 	lea	(TempArray_LayerDef).w,a2
 	move.w	d4,(a2)+
 
@@ -16682,14 +16672,9 @@ ScrollHoriz:
 ; loc_D74E:
 .maxNotReached:
 	add.w	(a1),d0		; get new camera position
-	move.w  (a2),d1
-	cmpi.w  #0,(Camera_Min_X_pos).w
-	bne.s   .skipOffset
-	addi.w	#40,d1
-.skipOffset:
-	cmp.w	d1,d0		; is it greater than the minimum position?
+	cmp.w	(a2),d0		; is it greater than the minimum position?
 	bgt.s	.doScroll		; if it is, branch
-	move.w	d1,d0		; prevent camera from going any further back
+	move.w	(a2),d0		; prevent camera from going any further back
 	bra.s	.doScroll
 ; ===========================================================================
 ; loc_D758:
@@ -16700,11 +16685,9 @@ ScrollHoriz:
 ; loc_D762:
 .maxNotReached2:
 	add.w	(a1),d0		; get new camera position
-	move.w  Camera_Max_X_pos-Camera_Min_X_pos(a2),d1
-	;addi.w	#40,d1
-	cmp.w	d1,d0	; is it less than the max position?
+	cmp.w	Camera_Max_X_pos-Camera_Min_X_pos(a2),d0	; is it less than the max position?
 	blt.s	.doScroll	; if it is, branch
-	move.w	d1,d0	; prevent camera from going any further forward
+	move.w	Camera_Max_X_pos-Camera_Min_X_pos(a2),d0	; prevent camera from going any further forward
 ; loc_D76E:
 .doScroll:
 	move.w	d0,d1
@@ -17117,16 +17100,16 @@ LoadTilesAsYouMove:
 	beq.s	Draw_FG
 
 	move.b	#0,(Screen_redraw_flag).w
-	moveq	#-$30,d4
-	moveq	#$11,d6
+	moveq	#-$10,d4
+	moveq	#$F,d6
 ; loc_DACE:
 Draw_All:
 	movem.l	d4-d6,-(sp)	; This whole routine basically redraws the whole
-	moveq	#-$30,d5	; area instead of merely a line of tiles
+	moveq	#-$10,d5	; area instead of merely a line of tiles
 	move.w	d4,d1
 	bsr.w	CalcBlockVRAMPos
 	move.w	d1,d4
-	moveq	#-$30,d5
+	moveq	#-$10,d5
 	bsr.w	DrawBlockRow1	; draw the current row
 	movem.l	(sp)+,d4-d6
 	addi.w	#$10,d4		; move onto the next row
@@ -17141,37 +17124,37 @@ Draw_FG:
 	bclr	#0,(a2)		; has the level scrolled up?
 	beq.s	+		; if not, branch
 	moveq	#-$10,d4
-	moveq	#-$30,d5
+	moveq	#-$10,d5
 	bsr.w	CalcBlockVRAMPos
 	moveq	#-$10,d4
-	moveq	#-$30,d5
+	moveq	#-$10,d5
 	bsr.w	DrawBlockRow1	; redraw upper row
 +
 	bclr	#1,(a2)		; has the level scrolled down?
 	beq.s	+		; if not, branch
 	move.w	#224,d4
-	moveq	#-$30,d5
+	moveq	#-$10,d5
 	bsr.w	CalcBlockVRAMPos
 	move.w	#224,d4
-	moveq	#-$30,d5
+	moveq	#-$10,d5
 	bsr.w	DrawBlockRow1	; redraw bottom row
 +
 	bclr	#2,(a2)		; has the level scrolled to the left?
 	beq.s	+	; if not, branch
 	moveq	#-$10,d4
-	moveq	#-$30,d5
+	moveq	#-$10,d5
 	bsr.w	CalcBlockVRAMPos
 	moveq	#-$10,d4
-	moveq	#-$30,d5
+	moveq	#-$10,d5
 	bsr.w	DrawBlockCol1	; redraw left-most column
 +
 	bclr	#3,(a2)		; has the level scrolled to the right?
 	beq.s	return_DB5A	; if not, return
 	moveq	#-$10,d4
-	move.w	#384,d5
+	move.w	#320,d5
 	bsr.w	CalcBlockVRAMPos
 	moveq	#-$10,d4
-	move.w	#384,d5
+	move.w	#320,d5
 	bsr.w	DrawBlockCol1	; redraw right-most column
 
 return_DB5A:
@@ -17186,37 +17169,37 @@ Draw_FG_P2:
 	bclr	#0,(a2)
 	beq.s	+
 	moveq	#-$10,d4
-	moveq	#-$30,d5
+	moveq	#-$10,d5
 	bsr.w	CalcBlockVRAMPosB
 	moveq	#-$10,d4
-	moveq	#-$30,d5
+	moveq	#-$10,d5
 	bsr.w	DrawBlockRow1
 +
 	bclr	#1,(a2)
 	beq.s	+
 	move.w	#$E0,d4
-	moveq	#-$30,d5
+	moveq	#-$10,d5
 	bsr.w	CalcBlockVRAMPosB
 	move.w	#$E0,d4
-	moveq	#-$30,d5
+	moveq	#-$10,d5
 	bsr.w	DrawBlockRow1
 +
 	bclr	#2,(a2)
 	beq.s	+
 	moveq	#-$10,d4
-	moveq	#-$30,d5
+	moveq	#-$10,d5
 	bsr.w	CalcBlockVRAMPosB
 	moveq	#-$10,d4
-	moveq	#-$30,d5
+	moveq	#-$10,d5
 	bsr.w	DrawBlockCol1
 +
 	bclr	#3,(a2)
 	beq.s	return_DBC0
 	moveq	#-$10,d4
-	move.w	#384,d5
+	move.w	#320,d5
 	bsr.w	CalcBlockVRAMPosB
 	moveq	#-$10,d4
-	move.w	#384,d5
+	move.w	#320,d5
 	bsr.w	DrawBlockCol1
 
 return_DBC0:
@@ -17233,37 +17216,37 @@ Draw_BG1:
 	bclr	#0,(a2)
 	beq.s	+
 	moveq	#-$10,d4
-	moveq	#-$30,d5
+	moveq	#-$10,d5
 	bsr.w	CalcBlockVRAMPos
 	moveq	#-$10,d4
-	moveq	#-$30,d5
+	moveq	#-$10,d5
 	bsr.w	DrawBlockRow1
 +
 	bclr	#1,(a2)
 	beq.s	+
 	move.w	#$E0,d4
-	moveq	#-$30,d5
+	moveq	#-$10,d5
 	bsr.w	CalcBlockVRAMPos
 	move.w	#$E0,d4
-	moveq	#-$30,d5
+	moveq	#-$10,d5
 	bsr.w	DrawBlockRow1
 +
 	bclr	#2,(a2)
 	beq.s	+
 	moveq	#-$10,d4
-	moveq	#-$30,d5
+	moveq	#-$10,d5
 	bsr.w	CalcBlockVRAMPos
 	moveq	#-$10,d4
-	moveq	#-$30,d5
+	moveq	#-$10,d5
 	bsr.w	DrawBlockCol1
 +
 	bclr	#3,(a2)
 	beq.s	+
 	moveq	#-$10,d4
-	move.w	#384,d5
+	move.w	#320,d5
 	bsr.w	CalcBlockVRAMPos
 	moveq	#-$10,d4
-	move.w	#384,d5
+	move.w	#320,d5
 	bsr.w	DrawBlockCol1
 +
 	bclr	#4,(a2)
@@ -17289,20 +17272,20 @@ Draw_BG1:
 	bclr	#6,(a2)
 	beq.s	+
 	moveq	#-$10,d4
-	moveq	#-$30,d5
+	moveq	#-$10,d5
 	bsr.w	CalcBlockVRAMPos
 	moveq	#-$10,d4
-	moveq	#-$30,d5
+	moveq	#-$10,d5
 	moveq	#$1F,d6
 	bsr.w	DrawBlockRow
 +
 	bclr	#7,(a2)
 	beq.s	return_DC90
 	move.w	#$E0,d4
-	moveq	#-$30,d5
+	moveq	#-$10,d5
 	bsr.w	CalcBlockVRAMPos
 	move.w	#$E0,d4
-	moveq	#-$30,d5
+	moveq	#-$10,d5
 	moveq	#$1F,d6
 	bsr.w	DrawBlockRow
 
@@ -17320,20 +17303,20 @@ Draw_BG2:
 	bclr	#0,(a2)
 	beq.s	+
 	move.w	#$70,d4
-	moveq	#-$30,d5
+	moveq	#-$10,d5
 	bsr.w	CalcBlockVRAMPos
 	move.w	#$70,d4
-	moveq	#-$30,d5
+	moveq	#-$10,d5
 	moveq	#2,d6
 	bsr.w	DrawBlockCol2
 +
 	bclr	#1,(a2)
 	beq.s	+	; rts
 	move.w	#$70,d4
-	move.w	#384,d5
+	move.w	#320,d5
 	bsr.w	CalcBlockVRAMPos
 	move.w	#$70,d4
-	move.w	#384,d5
+	move.w	#320,d5
 	moveq	#2,d6
 	bsr.w	DrawBlockCol2
 +
@@ -17352,20 +17335,20 @@ Draw_BG3:
 	bclr	#0,(a2)
 	beq.s	+
 	move.w	#$40,d4
-	moveq	#-$30,d5
+	moveq	#-$10,d5
 	bsr.w	CalcBlockVRAMPos
 	move.w	#$40,d4
-	moveq	#-$30,d5
+	moveq	#-$10,d5
 	moveq	#2,d6
 	bsr.w	DrawBlockCol2
 +
 	bclr	#1,(a2)
 	beq.s	+	; rts
 	move.w	#$40,d4
-	move.w	#384,d5
+	move.w	#320,d5
 	bsr.w	CalcBlockVRAMPos
 	move.w	#$40,d4
-	move.w	#384,d5
+	move.w	#320,d5
 	moveq	#2,d6
 	bsr.w	DrawBlockCol2
 +
@@ -17460,7 +17443,7 @@ Draw_BG3_CPZ:
 	lsr.w	#4,d0
 	move.b	(a0,d0.w),d0
 	movea.w	BGCameraLookup(pc,d0.w),a3	; Camera, either BG, BG2 or BG3 depending on Y
-	moveq	#-$30,d5
+	moveq	#-$10,d5
 	movem.l	d4-d5,-(sp)
 	bsr.w	CalcBlockVRAMPos
 	movem.l	(sp)+,d4-d5
@@ -17472,13 +17455,13 @@ Draw_BG3_CPZ:
 ; ===========================================================================
 +
 	moveq	#-$10,d4
-	moveq	#-$30,d5
+	moveq	#-$10,d5
 	move.b	(a2),d0
 	andi.b	#-$58,d0
 	beq.s	+
 	lsr.b	#1,d0
 	move.b	d0,(a2)
-	move.w	#384,d5
+	move.w	#320,d5
 +
 	lea_	CPZ_CameraSections,a0
 	move.w	(Camera_BG_Y_pos).w,d0
@@ -17615,7 +17598,7 @@ DrawBlockRow:
 
 ; sub_DF92: DrawTiles_Vertical1:
 DrawBlockRow1:
-	moveq	#27,d6
+	moveq	#$15,d6
 	add.w	(a3),d5		; add X pos
 ; loc_DF96: DrawTiles_Vertical2:
 DrawBlockRow2:
@@ -18520,12 +18503,12 @@ LevEvents_EHZ2_Routine1:
 ; ===========================================================================
 ; loc_E6B0:
 LevEvents_EHZ2_Routine2:
-	cmpi.w	#$28F0+40+40,(Camera_X_pos).w
+	cmpi.w	#$28F0,(Camera_X_pos).w
 	blo.s	+	; rts
-	move.w	#$28F0+40+40,(Camera_Min_X_pos).w
-	move.w	#$2940-40+40,(Camera_Max_X_pos).w
-	move.w	#$28F0+40+40,(Tails_Min_X_pos).w
-	move.w	#$2940-40+40,(Tails_Max_X_pos).w
+	move.w	#$28F0,(Camera_Min_X_pos).w
+	move.w	#$2940,(Camera_Max_X_pos).w
+	move.w	#$28F0,(Tails_Min_X_pos).w
+	move.w	#$2940,(Tails_Max_X_pos).w
 	addq.b	#2,(Dynamic_Resize_Routine).w ; => LevEvents_EHZ2_Routine3
 	command	Mus_FadeOut
 	clr.b	(ScreenShift).w
@@ -18767,14 +18750,14 @@ LevEvents_WFZ_Routine4:
 ; ===========================================================================
 ; loc_E94A:
 LevEvents_WFZ_Routine5:
-	cmpi.w	#$2880+40,(Camera_X_pos).w
+	cmpi.w	#$2880,(Camera_X_pos).w
 	blo.s	+	; rts
 	cmpi.w	#$400,(Camera_Y_pos).w
 	blo.s	+	; rts
 	addq.w	#2,(WFZ_LevEvent_Subrout).w ; => LevEvents_WFZ_Routine6
 	moveq	#PLCID_WfzBoss,d0
 	jsrto	(LoadPLC).l, JmpTo2_LoadPLC
-	move.w	#$2880+40,(Camera_Min_X_pos).w
+	move.w	#$2880,(Camera_Min_X_pos).w
 +
 	rts
 ; ===========================================================================
@@ -19332,10 +19315,10 @@ LevEvents_HTZ2_Routine6:
 LevEvents_HTZ2_Routine7:
 	cmpi.w	#$2EDF,(Camera_X_pos).w
 	blo.s	+	; rts
-	move.w	#$2EE0+40,(Camera_Min_X_pos).w
-	move.w	#$2F5E-40,(Camera_Max_X_pos).w
-	move.w	#$2EE0+40,(Tails_Min_X_pos).w
-	move.w	#$2F5E-40,(Tails_Max_X_pos).w
+	move.w	#$2EE0,(Camera_Min_X_pos).w
+	move.w	#$2F5E,(Camera_Max_X_pos).w
+	move.w	#$2EE0,(Tails_Min_X_pos).w
+	move.w	#$2F5E,(Tails_Max_X_pos).w
 	addq.b	#2,(Dynamic_Resize_Routine).w ; => LevEvents_HTZ2_Routine8
 	command	Mus_FadeOut
 	clr.b	(ScreenShift).w
@@ -19515,12 +19498,12 @@ LevEvents_MCZ2_Routine1:
 ; ===========================================================================
 ; loc_F196:
 LevEvents_MCZ2_Routine2:
-	cmpi.w	#$20F0+40,(Camera_X_pos).w
+	cmpi.w	#$20F0,(Camera_X_pos).w
 	blo.s	+	; rts
-	move.w	#$20F0+40,(Camera_Max_X_pos).w
-	move.w	#$20F0+40,(Camera_Min_X_pos).w
-	move.w	#$20F0+40,(Tails_Max_X_pos).w
-	move.w	#$20F0+40,(Tails_Min_X_pos).w
+	move.w	#$20F0,(Camera_Max_X_pos).w
+	move.w	#$20F0,(Camera_Min_X_pos).w
+	move.w	#$20F0,(Tails_Max_X_pos).w
+	move.w	#$20F0,(Tails_Min_X_pos).w
 	addq.b	#2,(Dynamic_Resize_Routine).w
 	command	Mus_FadeOut
 	clr.b	(ScreenShift).w
@@ -19796,7 +19779,7 @@ LevEvents_DEZ_Routine3:
 ; loc_F4AC:
 LevEvents_DEZ_Routine4:
 	move.w	(Camera_X_pos).w,(Camera_Min_X_pos).w
-	move.w	#$680+40,d0
+	move.w	#$680,d0
 	cmp.w	(Camera_X_pos).w,d0
 	bhi.s	+	; rts
 	addq.b	#2,(Dynamic_Resize_Routine).w
@@ -25648,8 +25631,8 @@ Obj_TitleCard_TitleCardData:
 	titlecarddata $A, $11, $40, $1C,  $28, $148, $D0	; "ZONE"
 	titlecarddata $C, $12, $18, $1C,  $68, $188, $D0	; act number
 	titlecarddata  2,   0,   0,   0,    0,    0,   0	; blue background
-	titlecarddata  4, $15, $48,   8, $2A8+(6*8), $168,$120	; bottom yellow part
-	titlecarddata  6, $16,   8, $15,  $80-(6*8),  $F0, $F0	; left red part
+	titlecarddata  4, $15, $48,   8, $2A8, $168,$120	; bottom yellow part
+	titlecarddata  6, $16,   8, $15,  $80,  $F0, $F0	; left red part
 Obj_TitleCard_TitleCardData_End:
 
 Obj_TitleCard_TitleCardData_Transition:
@@ -25657,8 +25640,8 @@ Obj_TitleCard_TitleCardData_Transition:
 	titlecarddata $A, $11, $40, $1C,  $28, $148, $D0	; "ZONE"
 	titlecarddata $C, $12, $18, $1C,  $68, $188, $D0	; act number
 	titlecarddata  2,   0,   0,   0,    0,    0,   0	; blue background
-	titlecarddata  4, $15, $48,   8, $2A8+(6*8), $2A8+(6*8),$120	; bottom yellow part
-	titlecarddata  6, $16,   8, $15,  $80-(6*8),  $80-(6*8), $F0	; left red part
+	titlecarddata  4, $15, $48,   8, $2A8, $2A8,$120	; bottom yellow part
+	titlecarddata  6, $16,   8, $15,  $80,  $80, $F0	; left red part
 Obj_TitleCard_TitleCardData_Transition_End:
 
 ; ||||||||||||||| S U B R O U T I N E |||||||||||||||||||||||||||||||||||||||
@@ -27426,11 +27409,11 @@ loc_15714: ; Draw level?
 
 	moveq	#1,d6
 -	movem.l	d4-d6,-(sp)
-	moveq	#-$30,d5
+	moveq	#-$10,d5
 	move.w	d4,d1
 	jsr		CalcBlockVRAMPosB
 	move.w	d1,d4
-	moveq	#-$30,d5
+	moveq	#-$10,d5
 	moveq	#$1F,d6
 	jsr 	DrawBlockRow
 	movem.l	(sp)+,d4-d6
@@ -27445,11 +27428,11 @@ loc_15758:
 
 	moveq	#1,d6
 -	movem.l	d4-d6,-(sp)
-	moveq	#-$30,d5
+	moveq	#-$10,d5
 	move.w	d4,d1
 	jsr		CalcBlockVRAMPos
 	move.w	d1,d4
-	moveq	#-$30,d5
+	moveq	#-$10,d5
 	moveq	#$1F,d6
 	jsr		DrawBlockRow
 	movem.l	(sp)+,d4-d6
@@ -28391,9 +28374,8 @@ MarkObjGone:
 +
 	move.w	x_pos(a0),d0
 	andi.w	#$FF80,d0
-	addi.w  #40,d0
 	sub.w	(Camera_X_pos_coarse).w,d0
-	cmpi.w	#$80+320+$40+$80+40,d0	; This gives an object $80 pixels of room offscreen before being unloaded (the $40 is there to round up 320 to a multiple of $80)
+	cmpi.w	#$80+320+$40+$80,d0	; This gives an object $80 pixels of room offscreen before being unloaded (the $40 is there to round up 320 to a multiple of $80)
 	bhi.w	+
 	bra.w	DisplaySprite
 
@@ -28410,9 +28392,8 @@ MarkObjGone2:
 	bra.w	DisplaySprite
 +
 	andi.w	#$FF80,d0
-	addi.w  #40,d0
 	sub.w	(Camera_X_pos_coarse).w,d0
-	cmpi.w	#$80+320+$40+$80+40,d0	; This gives an object $80 pixels of room offscreen before being unloaded (the $40 is there to round up 320 to a multiple of $80)
+	cmpi.w	#$80+320+$40+$80,d0	; This gives an object $80 pixels of room offscreen before being unloaded (the $40 is there to round up 320 to a multiple of $80)
 	bhi.w	+
 	bra.w	DisplaySprite
 +
@@ -28431,9 +28412,8 @@ MarkObjGone3:
 +
 	move.w	x_pos(a0),d0
 	andi.w	#$FF80,d0
-	addi.w  #40,d0
 	sub.w	(Camera_X_pos_coarse).w,d0
-	cmpi.w	#$80+320+$40+$80+40,d0	; This gives an object $80 pixels of room offscreen before being unloaded (the $40 is there to round up 320 to a multiple of $80)
+	cmpi.w	#$80+320+$40+$80,d0	; This gives an object $80 pixels of room offscreen before being unloaded (the $40 is there to round up 320 to a multiple of $80)
 	bhi.w	+
 	rts
 +
@@ -28449,9 +28429,8 @@ MarkObjGone_P1:
 	bne.s	MarkObjGone_P2
 	move.w	x_pos(a0),d0
 	andi.w	#$FF80,d0
-	addi.w  #40,d0
 	sub.w	(Camera_X_pos_coarse).w,d0
-	cmpi.w	#$80+320+$40+$80+40,d0	; This gives an object $80 pixels of room offscreen before being unloaded (the $40 is there to round up 320 to a multiple of $80)
+	cmpi.w	#$80+320+$40+$80,d0	; This gives an object $80 pixels of room offscreen before being unloaded (the $40 is there to round up 320 to a multiple of $80)
 	bhi.w	+
 	bra.w	DisplaySprite
 +
@@ -28688,18 +28667,14 @@ BuildSprites_ObjLoop:
 	move.b	width_pixels(a0),d0
 	move.w	x_pos(a0),d3
 	sub.w	(a1),d3
-	addi.w  #40,d3
 	move.w	d3,d1
 	add.w	d0,d1	; is the object right edge to the left of the screen?
 	bmi.w	BuildSprites_NextObj	; if it is, branch
-	subi.w  #40,d3
-	subi.w  #40,d3
 
 	move.w	d3,d1
 	sub.w	d0,d1
 	cmpi.w	#320,d1	; is the object left edge to the right of the screen?
 	bge.w	BuildSprites_NextObj	; if it is, branch
-	addi.w  #40,d3
 	addi.w	#128,d3
 	btst	#4,d4		; is the accurate Y check flag set?
 	beq.s	BuildSprites_ApproxYCheck	; if not, branch
@@ -28779,17 +28754,13 @@ BuildSprites_MultiDraw:
 	move.b	mainspr_width(a0),d0	; load pixel width
 	move.w	x_pos(a0),d3
 	sub.w	(a4),d3
-	addi.w  #40,d3
 	move.w	d3,d1
 	add.w	d0,d1
 	bmi.w	BuildSprites_MultiDraw_NextObj
-	subi.w  #40,d3
-	subi.w  #40,d3
 	move.w	d3,d1
 	sub.w	d0,d1
 	cmpi.w	#320,d1
 	bge.w	BuildSprites_MultiDraw_NextObj
-	addi.w  #40,d3
 	addi.w	#128,d3
 
 	; check if object is within Y bounds
@@ -29079,17 +29050,13 @@ BuildSprites_P1_ObjLoop:
 	move.b	width_pixels(a0),d0
 	move.w	x_pos(a0),d3
 	sub.w	(a1),d3
-	addi.w  #40,d3
 	move.w	d3,d1
 	add.w	d0,d1
 	bmi.w	BuildSprites_P1_NextObj
-	subi.w  #40,d3
-	subi.w  #40,d3
 	move.w	d3,d1
 	sub.w	d0,d1
 	cmpi.w	#320,d1
 	jge     BuildSprites_P1_NextObj
-	addi.w  #40,d3
 	addi.w	#128,d3
 	btst	#4,d4
 	beq.s	BuildSprites_P1_ApproxYCheck
@@ -29196,17 +29163,13 @@ BuildSprites_P2_ObjLoop:
 	move.b	width_pixels(a0),d0
 	move.w	x_pos(a0),d3
 	sub.w	(a1),d3
-	addi.w  #40,d3
 	move.w	d3,d1
 	add.w	d0,d1
 	bmi.w	BuildSprites_P2_NextObj
-	subi.w  #40,d3
-	subi.w  #40,d3
 	move.w	d3,d1
 	sub.w	d0,d1
 	cmpi.w	#320,d1
 	jge 	BuildSprites_P2_NextObj
-	addi.w  #40,d3
 	addi.w	#128,d3
 	btst	#4,d4
 	beq.s	BuildSprites_P2_ApproxYCheck
@@ -29289,17 +29252,13 @@ BuildSprites_P1_MultiDraw:
 	move.b	mainspr_width(a0),d0
 	move.w	x_pos(a0),d3
 	sub.w	(a4),d3
-	addi.w  #40,d3
 	move.w	d3,d1
 	add.w	d0,d1
 	bmi.w	BuildSprites_P1_MultiDraw_NextObj
-	subi.w  #40,d3
-	subi.w  #40,d3
 	move.w	d3,d1
 	sub.w	d0,d1
 	cmpi.w	#320,d1
 	bge.w	BuildSprites_P1_MultiDraw_NextObj
-	addi.w  #40,d3
 	addi.w	#128,d3
 	btst	#4,d4
 	beq.s	+
@@ -29349,7 +29308,6 @@ BuildSprites_P1_MultiDraw:
 -	swap	d0
 	move.w	(a6)+,d3
 	sub.w	(a4),d3
-	;addi.w  #40,d3
 	addi.w	#128,d3
 	move.w	(a6)+,d2
 	sub.w	4(a4),d2
@@ -29384,17 +29342,13 @@ BuildSprites_P2_MultiDraw:
 	move.b	mainspr_width(a0),d0
 	move.w	x_pos(a0),d3
 	sub.w	(a4),d3
-	addi.w  #40,d3
 	move.w	d3,d1
 	add.w	d0,d1
 	bmi.w	BuildSprites_P2_MultiDraw_NextObj
-	subi.w  #40,d3
-	subi.w  #40,d3
 	move.w	d3,d1
 	sub.w	d0,d1
 	cmpi.w	#320,d1
 	bge.w	BuildSprites_P2_MultiDraw_NextObj
-	addi.w  #40,d3
 	addi.w	#128,d3
 	btst	#4,d4
 	beq.s	+
@@ -29444,7 +29398,6 @@ BuildSprites_P2_MultiDraw:
 -	swap	d0
 	move.w	(a6)+,d3
 	sub.w	(a4),d3
-	;addi.w  #40,d3
 	addi.w	#128,d3
 	move.w	(a6)+,d2
 	sub.w	4(a4),d2
@@ -29507,13 +29460,8 @@ Adjust2PArtPointer2:
 
 ; sub_16DA6:
 ChkDrawSprite_2P:
-	cmpi.w  #0,d3 ; hack to prevent underflows for widescreen
-	ble.s   +
-	cmpi.w  #512,d3 ; hack to prevent overflows for widescreen
-	bge.s   +
 	cmpi.b	#80,d5
 	blo.s	DrawSprite_2P_Cont
-+
 	rts
 ; End of function ChkDrawSprite_2P
 
@@ -29757,7 +29705,7 @@ RingsManager_Init:
 	move.l	a1,(Ring_start_addr_ROM_P2).w
 	move.w	a2,(Ring_start_addr_RAM).w
 	move.w	a2,(Ring_start_addr_RAM_P2).w
-	addi.w	#400+16,d4	; advance by a screen
+	addi.w	#320+16,d4	; advance by a screen
 	bra.s	+
 -
 	addq.w	#4,a1	; load next ring
@@ -29817,7 +29765,7 @@ RingsManager_Main:
 	move.w	a2,(Ring_start_addr_RAM_P2).w
 +
 	movea.l	(Ring_end_addr_ROM).w,a2	; set end address
-	addi.w	#400+16,d4	; advance by a screen
+	addi.w	#320+16,d4	; advance by a screen
 	bra.s	+
 -
 	addq.w	#4,a2
@@ -29861,7 +29809,7 @@ RingsManager_Main:
 	move.l	a1,(Ring_start_addr_ROM_P2).w	; update start addresses
 	move.w	a2,(Ring_start_addr_RAM_P2).w
 	movea.l	(Ring_end_addr_ROM_P2).w,a2		; set end address
-	addi.w	#400+16,d4	; advance by a screen
+	addi.w	#320+16,d4	; advance by a screen
 	bra.s	+
 -
 	addq.w	#4,a2
@@ -32858,7 +32806,7 @@ loc_19434:
 	beq.s	loc_1944C
 	move.w	(MainCharacter+x_pos).w,d0
 	move.w	(Camera_Max_X_pos).w,d1
-	addi.w	#$128+40,d1
+	addi.w	#$128,d1
 	cmp.w	d1,d0
 	blo.w	return_194D0
 
@@ -54794,7 +54742,7 @@ Obj_CPZBoss_Init:
 	move.w	#make_art_tile(ArtTile_ArtNem_Eggpod_3,1,0),art_tile(a0)
 	ori.b	#4,render_flags(a0)
 	move.b	#$20,width_pixels(a0)
-	move.w	#$2B80+40,x_pos(a0)
+	move.w	#$2B80,x_pos(a0)
 	move.w	#$4B0,y_pos(a0)
 	move.w	#prio(3),priority(a0)
 	move.b	#$F,collision_flags(a0)
@@ -58008,16 +57956,16 @@ Obj_ARZBoss_Init:
 	tst.b	(Player_mode).w			; is player mode anything other than Sonic & Tails?
 	bne.s	Obj_ARZBoss_Init_RaisePillars		; if yes, branch
 	move.w	(MainCharacter+x_pos).w,d0
-	cmpi.w	#$2A60-40,d0			; is Sonic too close to the left edge?
+	cmpi.w	#$2A60,d0			; is Sonic too close to the left edge?
 	blt.w	Obj_ARZBoss_Init_Standard		; if yes, branch
-	cmpi.w	#$2B60+40,d0			; is Sonic too close to the right edge?
+	cmpi.w	#$2B60,d0			; is Sonic too close to the right edge?
 	bgt.w	Obj_ARZBoss_Init_Standard		; if yes, branch
 	cmpi.b	#$81,(Sidekick+obj_control).w
 	beq.w	Obj_ARZBoss_Init_RaisePillars		; branch, if Tails is flying
 	move.w	(Sidekick+x_pos).w,d0
-	cmpi.w	#$2A60-40,d0			; is Tails too close to the left edge?
+	cmpi.w	#$2A60,d0			; is Tails too close to the left edge?
 	blt.w	Obj_ARZBoss_Init_Standard		; if yes, branch
-	cmpi.w	#$2B60+40,d0			; is Tails too close to the right edge?
+	cmpi.w	#$2B60,d0			; is Tails too close to the right edge?
 	bgt.w	Obj_ARZBoss_Init_Standard		; if yes, branch
 
 ; loc_304D4:
@@ -58060,7 +58008,7 @@ Obj_ARZBoss_Init_RaisePillars:
 	move.w	#make_art_tile(ArtTile_ArtNem_ARZBoss,0,0),art_tile(a1)
 	move.b	#$10,width_pixels(a1)
 	move.b	#4,priority(a1)
-	move.w	#$2A50-40,x_pos(a1)
+	move.w	#$2A50,x_pos(a1)
 	move.w	#$510,y_pos(a1)
 	addq.b	#4,boss_subtype(a1)	; => Obj_ARZBoss_Pillar
 	move.l	a0,Obj_ARZBoss_pillar_parent(a1)
@@ -58084,7 +58032,7 @@ Obj_ARZBoss_Init_DuplicatePillar:
     endif
 
 	bset	#0,render_flags(a1)
-	move.w	#$2B70+40,x_pos(a1)		; move pillar to other side of boss area
+	move.w	#$2B70,x_pos(a1)		; move pillar to other side of boss area
 
 ; loc_305F4:
 Obj_ARZBoss_Init_Standard:
@@ -58131,7 +58079,7 @@ Obj_ARZBoss_Main_Sub0:
 	move.w	#$430,(Boss_Y_pos).w
 	addi_.b	#2,boss_routine(a0)	; => Obj_ARZBoss_Main_Sub2
 	move.w	#0,(Boss_Y_vel).w		; stop y movement
-	move.w	#-249,(Boss_X_vel).w		; move leftward (sped up for widescreen)
+	move.w	#-$C8,(Boss_X_vel).w		; move leftward
 	st	Obj_ARZBoss_target(a0)
 
 ; loc_3066C:
@@ -58147,13 +58095,13 @@ Obj_ARZBoss_Main_Sub2:
 	bsr.w	Obj_ARZBoss_Main_AlignParts
 	tst.b	Obj_ARZBoss_target(a0)		; is boss going left?
 	bne.s	Obj_ARZBoss_Main_Sub2_GoingLeft	; if yes, branch
-	cmpi.w	#$2B10+40,(Boss_X_pos).w		; is boss right in front of the right pillar?
+	cmpi.w	#$2B10,(Boss_X_pos).w		; is boss right in front of the right pillar?
 	blt.s	Obj_ARZBoss_Main_Sub2_Standard	; branch, if still too far away
 	bra.s	Obj_ARZBoss_Main_Sub2_AtTarget
 ; ===========================================================================
 ; loc_30696:
 Obj_ARZBoss_Main_Sub2_GoingLeft:
-	cmpi.w	#$2AB0-40,(Boss_X_pos).w		; is boss right in front of the left pillar?
+	cmpi.w	#$2AB0,(Boss_X_pos).w		; is boss right in front of the left pillar?
 	bgt.s	Obj_ARZBoss_Main_Sub2_Standard	; branch, if still too far away
 
 ; loc_3069E:
@@ -58202,12 +58150,12 @@ Obj_ARZBoss_Main_Sub6:
 	move.b	#2,boss_routine(a0)	; => Obj_ARZBoss_Main_Sub2
 	bchg	#0,render_flags(a0)		; face opposite direction
 	beq.s	Obj_ARZBoss_Main_Sub6_MoveRight	; branch, if new direction is right
-	move.w	#-249,(Boss_X_vel).w		; move left (sped up for widescreen)
+	move.w	#-$C8,(Boss_X_vel).w		; move left
 	bra.s	Obj_ARZBoss_Main_Sub6_Standard
 ; ===========================================================================
 ; loc_3073C:
 Obj_ARZBoss_Main_Sub6_MoveRight:
-	move.w	#249,(Boss_X_vel).w		; move right (sped up for widescreen)
+	move.w	#$C8,(Boss_X_vel).w		; move right
 
 ; loc_30742:
 Obj_ARZBoss_Main_Sub6_Standard:
@@ -58513,11 +58461,11 @@ Obj_ARZBoss_Pillar_ChkShake:
 	move.w	#0,Obj_ARZBoss_pillar_shake_time(a0)	; clear timer
 	tst.b	Obj_ARZBoss_target(a3)		; is boss targeting the left?
 	bne.s	+				; if yes, branch
-	move.w	#$2A50-40,x_pos(a0)		; reset x position of left pillar
+	move.w	#$2A50,x_pos(a0)		; reset x position of left pillar
 	bra.s	Obj_ARZBoss_Pillar_Sub2_End
 ; ===========================================================================
 +
-	move.w	#$2B70+40,x_pos(a0)		; reset x position of right pillar
+	move.w	#$2B70,x_pos(a0)		; reset x position of right pillar
 
 ; loc_30A7A:
 Obj_ARZBoss_Pillar_Sub2_End:
@@ -58526,10 +58474,10 @@ Obj_ARZBoss_Pillar_Sub2_End:
 ; ===========================================================================
 ; loc_30A82:
 Obj_ARZBoss_Pillar_Shake:
-	move.w	#$2A50-40,d1			; load left pillar's default x position
+	move.w	#$2A50,d1			; load left pillar's default x position
 	tst.b	Obj_ARZBoss_target(a3)		; is boss targeting the left
 	beq.s	+				; if not, branch
-	move.w	#$2B70+40,d1			; load right pillar's default x position
+	move.w	#$2B70,d1			; load right pillar's default x position
 +
 	move.b	(Vint_runcount+3).w,d0
 	andi.w	#1,d0
@@ -58562,11 +58510,11 @@ Obj_ARZBoss_Pillar_Shoot:
 	ori.b	#4,render_flags(a1)
 	moveq	#0,d6
 	move.b	#2,mapping_frame(a1)
-	move.w	#$2A6A-40,x_pos(a1)		; align with left pillar
+	move.w	#$2A6A,x_pos(a1)		; align with left pillar
 	tst.b	Obj_ARZBoss_target(a3)		; is boss targeting the right?
 	beq.s	+				; if yes, branch
 	st	d6
-	move.w	#$2B56+40,x_pos(a1)		; align with right pillar
+	move.w	#$2B56,x_pos(a1)		; align with right pillar
 	bset	#0,render_flags(a1)
 +
 	move.w	#$28,Obj_ARZBoss_eyes_timer(a1)
@@ -58688,16 +58636,16 @@ Obj_ARZBoss_Arrow_Sub2:
 	add.w	x_vel(a0),d0			; ... and add x velocity
 	tst.w	x_vel(a0)			; is arrow moving right?
 	bpl.s	Obj_ARZBoss_Arrow_Sub2_GoingRight	; if yes, branch
-	cmpi.w	#$2A77-40,d0
+	cmpi.w	#$2A77,d0
 	bgt.s	Obj_ARZBoss_Arrow_Sub2_Move		; branch, if arrow hasn't reached left pillar
-	move.w	#$2A77-40,d0			; else, make arrow stick to left pillar
+	move.w	#$2A77,d0			; else, make arrow stick to left pillar
 	bra.s	Obj_ARZBoss_Arrow_Sub2_Stop
 ; ===========================================================================
 ; loc_30C5E:
 Obj_ARZBoss_Arrow_Sub2_GoingRight:
-	cmpi.w	#$2B49+40,d0
+	cmpi.w	#$2B49,d0
 	blt.s	Obj_ARZBoss_Arrow_Sub2_Move		; branch, if arrow hasn't reached right pillar
-	move.w	#$2B49+40,d0			; else, make arrow stick to right pillar
+	move.w	#$2B49,d0			; else, make arrow stick to right pillar
 
 ; loc_30C68:
 Obj_ARZBoss_Arrow_Sub2_Stop:
@@ -58888,7 +58836,7 @@ Obj_MCZBoss_Init:
 	move.w	#make_art_tile(ArtTile_ArtNem_MCZBoss,0,0),art_tile(a0)
 	ori.b	#4,render_flags(a0)
 	move.w	#prio(3),priority(a0)	; gets overwritten
-	move.w	#$21A0+40,x_pos(a0)
+	move.w	#$21A0,x_pos(a0)
 	move.w	#$560,y_pos(a0)
 	move.b	#5,mainspr_mapframe(a0)
 	addq.b	#2,boss_subtype(a0)
@@ -58967,11 +58915,11 @@ Obj_MCZBoss_Main_Sub0: ; boss just moving up
 	move.w	(MainCharacter+x_pos).w,d3
 	cmpi.w	#$2190,d3
 	bhs.s	+
-	move.w	#$2200+40,d3
+	move.w	#$2200,d3
 	bra.s	++
 ; ===========================================================================
 +
-	move.w	#$2120+40,d3
+	move.w	#$2120,d3
 +
 	move.w	d3,(Boss_X_pos).w
 	addq.b	#2,boss_routine(a0)	; stuff falling down
@@ -59071,15 +59019,15 @@ Obj_MCZBoss_Main_Sub6: ; digger transition (rotation), moving back and forth
 ; ===========================================================================
 +
 	bsr.w	Boss_MoveObject
-	cmpi.w	#$2120+40,(Boss_X_pos).w
+	cmpi.w	#$2120,(Boss_X_pos).w
 	bgt.s	+
-	move.w	#$2120+40,(Boss_X_pos).w
+	move.w	#$2120,(Boss_X_pos).w
 	bra.s	Obj_MCZBoss_Main_Sub6_ReAscend2
 ; ===========================================================================
 +
-	cmpi.w	#$2200+40,(Boss_X_pos).w
+	cmpi.w	#$2200,(Boss_X_pos).w
 	blt.s	Obj_MCZBoss_Main_Sub6_Standard
-	move.w	#$2200+40,(Boss_X_pos).w
+	move.w	#$2200,(Boss_X_pos).w
 	bra.s	Obj_MCZBoss_Main_Sub6_ReAscend2
 ; ===========================================================================
 ;loc_31298:
@@ -70239,7 +70187,6 @@ loc_39B92:
 ; ===========================================================================
 
 loc_39BA4:
-	move.b  #1,(ButtonVine_Trigger).w ; Open door, put there for widescreen
 	move.w	#$1000,(Camera_Max_X_pos).w
 	addq.b	#2,(Dynamic_Resize_Routine).w
 	move.w	(Level_Music).w,d0
@@ -73496,7 +73443,7 @@ Obj_Rivet_Main:
 Obj_Rivet_Bust:
 	cmpi.b	#2,objoff_30(a0)
 	bne.s	+
-	move.w	#$2880+40,(Camera_Min_X_pos).w
+	move.w	#$2880,(Camera_Min_X_pos).w
 	bclr	#p1_standing_bit,status(a0)
 	_move.l	#Obj_Explosion,id(a0) ; load 0bj27 (transform into explosion)
 	move.b	#2,routine(a0)
@@ -79934,7 +79881,7 @@ BuildHUD:
 	bne.s	+
 	addq.w	#2,d1	; set mapping frame for double blink
 +
-	move.w	#128+16-40,d3	; set X pos
+	move.w	#128+16,d3	; set X pos
 	move.w	#128+136,d2	; set Y pos
 	lea	(HUD_MapUnc_40A9A).l,a1
 	movea.w	#make_art_tile(ArtTile_ArtNem_HUD,0,1),a3	; set art tile and flags
@@ -79973,7 +79920,7 @@ BuildHUD_P1_NoRings:
 	addq.w	#2,d1	; make TIME flash
 ; loc_4088C:
 BuildHUD_P1_Continued:
-	move.w	#$90-40,d3
+	move.w	#$90,d3
 	move.w	#$188,d2
 	lea	(HUD_MapUnc_40BEA).l,a1
 	movea.w	#make_art_tile_2p(ArtTile_Art_HUD_Text_2P,0,1),a3
@@ -79982,7 +79929,7 @@ BuildHUD_P1_Continued:
 	move.w	(a1)+,d1
 	subq.w	#1,d1
 	jsrto	(DrawSprite_2P_Loop).l, JmpTo_DrawSprite_2P_Loop
-	move.w	#$B8-40,d3
+	move.w	#$B8,d3
 	move.w	#$108,d2
 	movea.w	#make_art_tile_2p(ArtTile_Art_HUD_Numbers_2P,0,1),a3
 	moveq	#0,d7
@@ -79992,7 +79939,7 @@ BuildHUD_P1_Continued:
 	moveq	#0,d7
 	move.b	(Timer_second).w,d7
 	bsr.w	loc_40938
-	move.w	#$C0-40,d3
+	move.w	#$C0,d3
 	move.w	#$118,d2
 	movea.w	#make_art_tile_2p(ArtTile_Art_HUD_Numbers_2P,0,1),a3
 	moveq	#0,d7
@@ -80002,7 +79949,7 @@ BuildHUD_P1_Continued:
 	bne.s	+
 	tst.b	(Update_HUD_timer).w
 	beq.s	+
-	move.w	#$110-40,d3
+	move.w	#$110,d3
 	move.w	#$1B8,d2
 	movea.w	#make_art_tile_2p(ArtTile_Art_HUD_Numbers_2P,0,1),a3
 	moveq	#0,d7
@@ -80010,7 +79957,7 @@ BuildHUD_P1_Continued:
 	bsr.w	loc_40938
 +
 	moveq	#4,d1
-	move.w	#$90-40,d3
+	move.w	#$90,d3
 	move.w	#$188,d2
 	lea	(HUD_MapUnc_40BEA).l,a1
 	movea.w	#make_art_tile_2p(ArtTile_Art_HUD_Text_2P,0,1),a3
@@ -80150,7 +80097,7 @@ BuildHUD_P2_NoRings:
 	addq.w	#2,d1
 ; loc_409F8:
 BuildHUD_P2_Continued:
-	move.w	#$90-40,d3
+	move.w	#$90,d3
 	move.w	#$268,d2
 	lea	(HUD_MapUnc_40BEA).l,a1
 	movea.w	#make_art_tile_2p(ArtTile_Art_HUD_Text_2P,0,1),a3
@@ -80159,7 +80106,7 @@ BuildHUD_P2_Continued:
 	move.w	(a1)+,d1
 	subq.w	#1,d1
 	jsrto	(DrawSprite_2P_Loop).l, JmpTo_DrawSprite_2P_Loop
-	move.w	#$B8-40,d3
+	move.w	#$B8,d3
 	move.w	#$1E8,d2
 	movea.w	#make_art_tile_2p(ArtTile_Art_HUD_Numbers_2P,0,1),a3
 	moveq	#0,d7
@@ -80169,7 +80116,7 @@ BuildHUD_P2_Continued:
 	moveq	#0,d7
 	move.b	(Timer_second_2P).w,d7
 	bsr.w	loc_40938
-	move.w	#$C0-40,d3
+	move.w	#$C0,d3
 	move.w	#$1F8,d2
 	movea.w	#make_art_tile_2p(ArtTile_Art_HUD_Numbers_2P,0,1),a3
 	moveq	#0,d7
@@ -80187,7 +80134,7 @@ BuildHUD_P2_Continued:
 	bsr.w	loc_40938
 +
 	moveq	#5,d1
-	move.w	#$90-40,d3
+	move.w	#$90,d3
 	move.w	#$268,d2
 	lea	(HUD_MapUnc_40BEA).l,a1
 	movea.w	#make_art_tile_2p(ArtTile_ArtNem_Powerups,0,1),a3

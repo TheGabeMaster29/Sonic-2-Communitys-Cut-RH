@@ -234,13 +234,12 @@ TxtList_ActTransitions:
 ; =============================================================================
 
 OptionsMenu_Main:
-	dc.w 6
+	dc.w 5
 	menuitemdata MenuItemValuePlayer,	Txt_PlayerSelect,       OptionsMenu_Val_Player
 	menuitemdata MenuItemValue2P, 		Txt_VsModeItems,        OptionsMenu_Val_2P
 	menuitemdata MenuItemSound, 		Txt_SoundTest,          OptionsMenu_Val_Sound
 	menuitemdata MenuItemSub,			Txt_GameplayOptions,    OptionsMenu_Gameplay
 	menuitemdata MenuItemSub,			Txt_StyleOptions,       OptionsMenu_Style
-	menuitemdata MenuItemSub,			Txt_SystemOptions,		OptionsMenu_Emulator
 	menuitemdata MenuItemCredits,		Txt_Credits,			0
 
 OptionsMenu_Val_Player: 	        menuitemdatavalue	4,          Player_option,	        TxtList_CharacterUE
