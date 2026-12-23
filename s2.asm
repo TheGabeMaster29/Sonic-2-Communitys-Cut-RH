@@ -29691,7 +29691,7 @@ RingsManager_Init:
 	movea.l	(Ring_start_addr_ROM).w,a1
 	lea	(Ring_Positions).w,a2
 	move.w	(Camera_X_pos).w,d4
-	subi.w	#48,d4
+	subq.w	#8,d4
 	bhi.s	+
 	moveq	#1,d4	; no negative values allowed
 	bra.s	+
@@ -29741,7 +29741,7 @@ RingsManager_Main:
 	movea.l	(Ring_start_addr_ROM).w,a1
 	movea.w	(Ring_start_addr_RAM).w,a2
 	move.w	(Camera_X_pos).w,d4
-	subi.w	#48,d4
+	subq.w	#8,d4
 	bhi.s	+
 	moveq	#1,d4
 	bra.s	+
@@ -29789,7 +29789,7 @@ RingsManager_Main:
 	movea.l	(Ring_start_addr_ROM_P2).w,a1
 	movea.w	(Ring_start_addr_RAM_P2).w,a2
 	move.w	(Camera_X_pos_P2).w,d4
-	subi.w	#48,d4
+	subq.w	#8,d4
 	bhi.s	+
 	moveq	#1,d4
 	bra.s	+
