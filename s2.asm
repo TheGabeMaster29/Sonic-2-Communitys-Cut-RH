@@ -4617,7 +4617,7 @@ Level_FromCheckpoint:
 +
 	move.w	#-1,(TitleCard_ZoneName+titlecard_leaveflag).w
 	move.b	#$E,(TitleCard_Left+routine).w	; make the left part move offscreen
-	move.w	#20-4,(TitleCard_Left+titlecard_location).w
+	move.w	#$A,(TitleCard_Left+titlecard_location).w
 
 -	move.b	#VintID_TitleCard,(Vint_routine).w
 	bsr.w	WaitForVint
@@ -25696,7 +25696,7 @@ Obj_TitleCard_BottomPartIn:	; the yellow part at the bottom, coming in
 	bne.s	+
 	add.w	d1,d1				; double distance down for 1P mode
 +
-	move.w	#VRAM_Plane_A_Name_Table+(5*2),d2
+	move.w	#VRAM_Plane_A_Name_Table,d2
 	add.w	d0,d2
 	add.w	d1,d2
 	move.w	d2,titlecard_vram_dest(a0)
@@ -25724,7 +25724,7 @@ Obj_TitleCard_LeftPartIn:	; the red part on the left, coming in
 +
 	addq.w	#2,titlecard_location(a0)
 	move.w	titlecard_location(a0),titlecard_split_point(a0)
-	cmpi.w	#20,titlecard_location(a0)
+	cmpi.w	#$E,titlecard_location(a0)
 	seq	titlecard_location(a0)
 	bra.w	Obj_TitleCard_MoveTowardsTargetPosition
 ; ===========================================================================
@@ -25745,7 +25745,7 @@ Obj_TitleCard_ZoneName:		; the name of the zone, coming in
 	beq.s	+
 	move.w	#-1,(TitleCard_ZoneName+titlecard_leaveflag).w
 	move.b	#$E,(TitleCard_Left+routine).w	; make the left part move offscreen
-	move.w	#20-4,(TitleCard_Left+titlecard_location).w
+	move.w	#$A,(TitleCard_Left+titlecard_location).w
 
 +	rts
 ; ===========================================================================
@@ -25837,7 +25837,7 @@ Obj_TitleCard_BottomPartOut:	; yellow part at the bottom, going out
 	bne.s	+
 	add.w	d1,d1				; double distance down for 1P mode
 +
-	move.w	#VRAM_Plane_A_Name_Table+(5*2),d2
+	move.w	#VRAM_Plane_A_Name_Table,d2
 	add.w	d0,d2
 	add.w	d1,d2
 	move.w	d2,titlecard_vram_dest(a0)
@@ -27295,19 +27295,7 @@ loc_15640:
 	move.w	d1,d4
 
 loc_1564E:
-	cmpi.l	#$40000003+$A0000,d0
-	bgt.s	+
-	addi.l	#vdpCommDelta(116),d0
 	move.l	d0,VDP_control_port-VDP_data_port(a6)
-	subi.l	#vdpCommDelta(116),d0
-	bra.s	++
-+
-	addi.l	#vdpCommDelta(116),d0
-	subi.l	#vdpCommDelta(128),d0
-	move.l	d0,VDP_control_port-VDP_data_port(a6)
-	addi.l	#vdpCommDelta(128),d0
-	subi.l	#vdpCommDelta(116),d0
-+
 	move.w	d5,d3
 
 loc_15654:
@@ -27326,13 +27314,13 @@ loc_15670:
 	moveq	#9,d3
 	moveq	#3,d4
 	move.l	#make_block_tile_pair(ArtTile_ArtNem_TitleCard+$5A,0,0,0,1),d5
-	move.l	#make_block_tile_pair(ArtTile_ArtNem_TitleCard+$5A,0,0,0,1),d6
+	move.l	#make_block_tile_pair(ArtTile_ArtNem_TitleCard+$5C,0,0,1,1),d6
 	tst.w	(Two_player_mode).w
 	beq.s	+
 	moveq	#4,d3
 	moveq	#1,d4
 	move.l	#make_block_tile_pair_2p(ArtTile_ArtNem_TitleCard+$5A,0,0,0,1),d5
-	move.l	#make_block_tile_pair_2p(ArtTile_ArtNem_TitleCard+$5A,0,0,0,1),d6
+	move.l	#make_block_tile_pair_2p(ArtTile_ArtNem_TitleCard+$5C,0,0,1,1),d6
 +
 	lea	(TitleCard_Left+titlecard_vram_dest).w,a0
 	moveq	#1,d7	; Once for P1, once for P2 (if in 2p mode)
@@ -27346,19 +27334,7 @@ loc_156A2:
 	moveq	#3,d2
 
 loc_156B0:
-	cmpi.l	#$40000003+$A0000,d0
-	bgt.s	+
-	addi.l	#vdpCommDelta(116),d0
 	move.l	d0,VDP_control_port-VDP_data_port(a6)
-	subi.l	#vdpCommDelta(116),d0
-	bra.s	++
-+
-	addi.l	#vdpCommDelta(116),d0
-	subi.l	#vdpCommDelta(128),d0
-	move.l	d0,VDP_control_port-VDP_data_port(a6)
-	addi.l	#vdpCommDelta(128),d0
-	subi.l	#vdpCommDelta(116),d0
-+
 	move.w	d3,d1
 -	move.l	d5,(a6)
 	dbf	d1,-
