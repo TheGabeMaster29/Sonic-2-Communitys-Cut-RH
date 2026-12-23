@@ -1325,25 +1325,6 @@ return_1AC3C_Tails:
 ; loc_1C0AC:
 Tails_Move:
 	move.w	(Tails_top_speed).w,d6
-
-	moveq	#0,d0
-	move.b	(Ctrl_Analog_2_X_Logical).w,d0
-
-	subi.w	#31,d0
-    bpl.b   +
-    neg.w   d0
-	addi.w	#1,d0
-+
-	move.w	#32,d1
-	sub.w	d0,d1
-	lsr.w	#2,d1
-
-	cmpi.w	#8,d1
-	beq.s	+
-	
-	lsr.w	d1,d6
-+
-
 	move.w	(Tails_acceleration).w,d5
 	move.w	(Tails_deceleration).w,d4
     if status_sec_isSliding = 7
@@ -1831,25 +1812,6 @@ Tails_BrakeRollingLeft:
 ; loc_1C4CE:
 Tails_ChgJumpDir:
 	move.w	(Tails_top_speed).w,d6
-
-	moveq	#0,d0
-	move.b	(Ctrl_Analog_2_X_Logical).w,d0
-
-	subi.w	#31,d0
-    bpl.b   +
-    neg.w   d0
-	addi.w	#1,d0
-+
-	move.w	#32,d1
-	sub.w	d0,d1
-	lsr.w	#2,d1
-
-	cmpi.w	#8,d1
-	beq.s	+
-	
-	lsr.w	d1,d6
-+
-
 	move.w	(Tails_acceleration).w,d5
 	asl.w	#1,d5
 	btst	#4,status(a0)		; did Tails jump from rolling?
