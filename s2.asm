@@ -84562,7 +84562,14 @@ ArtUnc_SpecialCharacter:	BINCLUDE	"art/uncompressed/Character animation frames i
 ; --------------------------------------------------------------------
 ; Include AMPS related files
 ; --------------------------------------------------------------------
-	!align		$1500			; putting this here because it fixes the pc-related ASS bugs
+	; AMPS's PC-relative jump tables come out wrong if its address differs
+	; between assembler passes, so it sits at a fixed address. If the data
+	; above grows past it, raise AMPS_Location.
+AMPS_Location = $137100
+	if (MOMPASS>1)&&(*>AMPS_Location)
+		fatal "AMPS_Location is $\{AMPS_Location} but the data before it ends at $\{*}. Raise AMPS_Location."
+	endif
+	!org		AMPS_Location
 	include "AMPS/code/68k.asm"		; fucking hate doing it but... AS is broken
 
 DualPCM:
