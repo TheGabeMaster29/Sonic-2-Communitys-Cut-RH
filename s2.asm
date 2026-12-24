@@ -3895,6 +3895,10 @@ TitleScreen:
 	move.b	#0,(Last_star_pole_hit).w
 	move.b	#0,(Last_star_pole_hit_2P).w
 	move.w	#0,(Debug_placement_mode).w
+	tst.w	(Demo_mode_flag).w
+	beq.s	+
+	move.b	(Demo_saved_PhysicsStyle).w,(Option_PhysicsStyle).w
++
 	move.w	#0,(Demo_mode_flag).w
 	move.w	#0,(PalCycle_Timer).w
 	move.w	#0,(Two_player_mode).w
@@ -4075,6 +4079,9 @@ TitleScreen_Demo:
 	blo.s	+
 	move.w	#0,(Demo_number).w
 +
+	; The demo inputs were recorded with Sonic 2 physics
+	move.b	(Option_PhysicsStyle).w,(Demo_saved_PhysicsStyle).w
+	move.b	#0,(Option_PhysicsStyle).w
 	move.w	#1,(Demo_mode_flag).w
 	move.b	#GameModeID_Demo,(Game_Mode).w ; => Level (Demo mode)
 	cmpi.w	#emerald_hill_zone_act_1,(Current_ZoneAndAct).w
