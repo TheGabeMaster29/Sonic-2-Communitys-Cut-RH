@@ -25693,6 +25693,10 @@ Obj_TitleCard_BackgroundIn:	; the blue background (green when playing as Knuckle
 ; ===========================================================================
 ; loc_13D58:
 Obj_TitleCard_BottomPartIn:	; the yellow part at the bottom, coming in
+	cmpi.b	#1,subtype(a0)	; act transition cards only show the zone name and act number
+	bne.s	+
+	rts
++
 	jsr	Obj_TitleCard_Wait(pc)
 	move.w	titlecard_location(a0),d0
 	bmi.w	Obj_TitleCard_MoveTowardsTargetPosition
@@ -25721,6 +25725,10 @@ Obj_TitleCard_BottomPartIn:	; the yellow part at the bottom, coming in
 ; ===========================================================================
 ; loc_13DA6:
 Obj_TitleCard_LeftPartIn:	; the red part on the left, coming in
+	cmpi.b	#1,subtype(a0)	; act transition cards only show the zone name and act number
+	bne.s	+
+	rts
++
 	jsr	Obj_TitleCard_Wait(pc)
 	tst.w	titlecard_location(a0)
 	bmi.w	Obj_TitleCard_MoveTowardsTargetPosition
