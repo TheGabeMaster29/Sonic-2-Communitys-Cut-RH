@@ -234,10 +234,6 @@ OptionsScreen_Input_MenuItemValue2P:
 	or.b	(Ctrl_2_Press).w,d0
 	btst	#button_start,d0
 	beq.s	OptionsScreen_Input_MenuItemValue
-	; REMOVE THIS ONCE 2P IS READY
-	sfx		sfx_Error
-	rts
-	
 	; Start a 2P VS game
 	move.w	#1,(Two_player_mode).w
 	move.w	#1,(Two_player_mode_copy).w
