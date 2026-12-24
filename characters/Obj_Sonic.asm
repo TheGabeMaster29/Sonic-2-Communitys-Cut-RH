@@ -3111,6 +3111,9 @@ SAnim_WalkRun:
 	tst.b	(Super_Sonic_flag).w
 	bne.s	SAnim_Super
 	
+	; The peel-out frames have pieces 1 or 3 tiles tall, which interlace mode can't draw
+	tst.w	(Two_player_mode).w
+	bne.s	+
 	cmpi.b	#0,(Option_PeelOut).w
 	beq.s	+
 	cmpi.b	#3,(Option_PeelOut).w
