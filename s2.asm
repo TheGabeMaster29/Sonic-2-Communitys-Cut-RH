@@ -24358,12 +24358,14 @@ teleport_swap_table:
 	dc.w Ring_start_addr_RAM,	Ring_start_addr_RAM_P2,		  0
 	dc.w Ring_start_addr_ROM,	Ring_start_addr_ROM_P2,		  3
 	dc.w CNZ_Visible_bumpers_start,	CNZ_Visible_bumpers_start_P2,	  3
-	dc.w Camera_X_pos,		Camera_X_pos_P2,		 $F
+	; Player 2 has no BG2 X, BG3 or BG block-crossed variables in this RAM layout
+	dc.w Camera_X_pos,		Camera_X_pos_P2,		  7
+	dc.w Camera_BG2_Y_pos,		Camera_BG2_Y_pos_P2,		  1
 	dc.w Camera_X_pos_coarse,	Camera_X_pos_coarse_P2,		  0
 	dc.w Camera_Min_X_pos,		Tails_Min_X_pos,		  3
 	dc.w Horiz_scroll_delay_val,	Horiz_scroll_delay_val_P2,	  1
 	dc.w Camera_Y_pos_bias,		Camera_Y_pos_bias_P2,		  0
-	dc.w Horiz_block_crossed_flag,	Horiz_block_crossed_flag_P2,	  3
+	dc.w Horiz_block_crossed_flag,	Horiz_block_crossed_flag_P2,	  0
 	dc.w Scroll_flags,		Scroll_flags_P2,		  3
 	dc.w Camera_RAM_copy,		Camera_P2_copy,			 $F
 	dc.w Scroll_flags_copy,		Scroll_flags_copy_P2,		  3
