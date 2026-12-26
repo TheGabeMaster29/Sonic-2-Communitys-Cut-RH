@@ -1,14 +1,13 @@
 #!/usr/bin/env python3
-"""Copy a checkout into a lowercase tree and mount it with ciopfs.
+"""Copy a checkout into a lowercase tree for the Linux asl build.
 
 asl without -U looks up include paths case-insensitively, matching the
-Windows asw build. Linux checkouts are case-sensitive, so CI builds through
-this mount instead of renaming game files.
+Windows asw build. The copy lowercases every path so a preload library can
+fold lookups onto those names. Game files in the checkout stay unchanged.
 """
 
 import os
 import shutil
-import subprocess
 import sys
 
 
@@ -29,29 +28,10 @@ def copy_lowercase(src, dst):
             shutil.copy2(source, target, follow_symlinks=False)
 
 
-def mount(real, mountpoint):
-    os.makedirs(mountpoint, exist_ok=True)
-    attempts = [
-        ["ciopfs", real, mountpoint],
-        ["sudo", "ciopfs", "-o", "allow_other", real, mountpoint],
-    ]
-    last_error = None
-    for command in attempts:
-        result = subprocess.run(command, check=False)
-        if result.returncode == 0:
-            return
-        last_error = result.returncode
-    raise SystemExit(f"ciopfs mount failed with status {last_error}")
-
-
 def main():
-    if len(sys.argv) != 4:
-        raise SystemExit(
-            "usage: prepare-case-insensitive-tree.py SRC REAL_DIR MOUNTPOINT"
-        )
-    src, real, mountpoint = sys.argv[1:]
-    copy_lowercase(src, real)
-    mount(real, mountpoint)
+    if len(sys.argv) != 3:
+        raise SystemExit("usage: prepare-case-insensitive-tree.py SRC DEST")
+    copy_lowercase(sys.argv[1], sys.argv[2])
 
 
 if __name__ == "__main__":

@@ -22,7 +22,7 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Install Linux build dependencies
-        run: sudo apt-get update && sudo apt-get install -y gcc ciopfs
+        run: sudo apt-get update && sudo apt-get install -y gcc
 
       - name: Install the Linux assembler
         run: |
@@ -34,18 +34,22 @@ jobs:
           chmod +x "$HOME/.local/bin/asl"
           echo "$HOME/.local/bin" >> "$GITHUB_PATH"
 
-      - name: Mount a case-insensitive source tree
+      - name: Prepare a case-insensitive source tree
         run: |
           set -euo pipefail
           python3 .github/scripts/prepare-case-insensitive-tree.py \
             "$GITHUB_WORKSPACE" \
-            "$RUNNER_TEMP/s2cx-src" \
             "$RUNNER_TEMP/s2cx"
+          gcc -shared -fPIC -O2 -o "$RUNNER_TEMP/casefold.so" \
+            .github/scripts/casefold.c -ldl
 
       - name: Build Sonic 2 Community's Cut ROM
         working-directory: ${{ runner.temp }}/s2cx
         run: |
+          set -euo pipefail
           chmod +x build.sh
+          export S2CX_CASEFOLD_ROOT="$PWD"
+          export LD_PRELOAD="$RUNNER_TEMP/casefold.so"
           ./build.sh
 
       - name: Confirm ROM was produced
