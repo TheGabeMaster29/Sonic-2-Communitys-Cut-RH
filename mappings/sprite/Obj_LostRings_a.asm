@@ -26,11 +26,11 @@ SME_h7kPD_54:	dc.b 0, 1
 SME_h7kPD_5E:	dc.b 0, 1	
 		dc.b $F8, 5, 8, $E, 8, 7, $FF, $F8	
 SME_h7kPD_68:	dc.b 0, 1	
-		dc.b $F8, 5, 0, $10, 0, 8, $FF, $F8	
+		dc.b $F8, 5, 0, $A, 0, 5, $FF, $F8	
 SME_h7kPD_72:	dc.b 0, 1	
-		dc.b $F8, 5, $18, $10, $18, 8, $FF, $F8	
+		dc.b $F8, 5, $18, $A, $18, 5, $FF, $F8	
 SME_h7kPD_7C:	dc.b 0, 1	
-		dc.b $F8, 5, $10, $10, $10, 8, $FF, $F8	
+		dc.b $F8, 5, $10, $A, $10, 5, $FF, $F8	
 SME_h7kPD_86:	dc.b 0, 1	
-		dc.b $F8, 5, 0, $10, 0, 8, $FF, $F8	
+		dc.b $F8, 5, 0, $A, 0, 5, $FF, $F8	
 		even
