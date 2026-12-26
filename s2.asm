@@ -22907,6 +22907,8 @@ Obj_TailsTails_Trail:
 		move.l	#Obj_TailsTails_Trail_Main,(a0)
 
 Obj_TailsTails_Trail_Main:
+		tst.w	(Two_player_mode).w
+		bne.w	DeleteObject
 		btst	#status_sec_hasSpeedShoes,(MainCharacter+status_secondary).w
 		bne.s	+
 		jmp		DeleteObject
@@ -22932,6 +22934,9 @@ Obj_TailsTails_Trail_Main:
 ; ===========================================================================
 
 Obj_HyperSonicKnux_Trail:
+		; Trail sprites reuse 1P mappings and art, which interlace mode can't draw
+		tst.w	(Two_player_mode).w
+		bne.w	DeleteObject
 		tst.b	(Option_SpeedTrail).w
 		bne.w	DeleteObject
 
@@ -22956,6 +22961,8 @@ Obj_HyperSonicKnux_Trail:
 		move.l	#Obj_HyperSonicKnux_Trail_Main,(a0)
 
 Obj_HyperSonicKnux_Trail_Main:
+		tst.w	(Two_player_mode).w
+		bne.w	DeleteObject
 		tst.b	objoff_2B(a0)
 		beq.s	+
 		subi.b	#1,objoff_2B(a0)
