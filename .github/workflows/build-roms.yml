@@ -1,0 +1,53 @@
+name: Build S2CX ROM
+
+on:
+  push:
+    branches:
+      - s2cx
+      - 'cursor/**'
+    paths-ignore:
+      - '.gitattributes'
+      - '.gitignore'
+      - 'README.md'
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install Linux build dependencies
+        run: sudo apt-get update && sudo apt-get install -y gcc ciopfs
+
+      - name: Install the Linux assembler
+        run: |
+          set -euo pipefail
+          mkdir -p "$HOME/.local/bin"
+          curl -fsSL -o "$HOME/.local/bin/asl" \
+            "https://raw.githubusercontent.com/sonicretro/s2disasm/15e9fd52a65318bec3d5e746ce48dba6db6910db/build_tools/Linux-x86_64/asl"
+          echo "cc444bd4e1eccbe9c2d7b69e9e582a2f1310d49b1d548a2e24b1de6459a20e2a  $HOME/.local/bin/asl" | sha256sum -c -
+          chmod +x "$HOME/.local/bin/asl"
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+
+      - name: Mount a case-insensitive source tree
+        run: |
+          set -euo pipefail
+          python3 .github/scripts/prepare-case-insensitive-tree.py \
+            "$GITHUB_WORKSPACE" \
+            "$RUNNER_TEMP/s2cx-src" \
+            "$RUNNER_TEMP/s2cx"
+
+      - name: Build Sonic 2 Community's Cut ROM
+        working-directory: ${{ runner.temp }}/s2cx
+        run: |
+          chmod +x build.sh
+          ./build.sh
+
+      - name: Confirm ROM was produced
+        working-directory: ${{ runner.temp }}/s2cx
+        run: test -s s2built.bin
