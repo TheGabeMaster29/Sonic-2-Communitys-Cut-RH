@@ -26,11 +26,11 @@ SME_UY6X7_54:
 SME_UY6X7_5E:	
 		dc.b $F8, 5, 8, $E, 8, 7, $FF, $F8	
 SME_UY6X7_68:	
-		dc.b $F8, 5, 0, $A, 0, 5, $FF, $F8	
+		dc.b $F8, 5, 0, $10, 0, 8, $FF, $F8	
 SME_UY6X7_72:	
-		dc.b $F8, 5, $18, $A, $18, 5, $FF, $F8	
+		dc.b $F8, 5, $18, $10, $18, 8, $FF, $F8	
 SME_UY6X7_7C:	
-		dc.b $F8, 5, $10, $A, $10, 5, $FF, $F8	
+		dc.b $F8, 5, $10, $10, $10, 8, $FF, $F8	
 SME_UY6X7_86:	
-		dc.b $F8, 5, 0, $A, 0, 5, $FF, $F8	
+		dc.b $F8, 5, 0, $10, 0, 8, $FF, $F8	
 		even

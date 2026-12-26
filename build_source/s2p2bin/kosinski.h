@@ -1,0 +1,8 @@
+#ifndef KOSINSKI_H
+#define KOSINSKI_H
+
+#include <stddef.h>
+
+unsigned char *KosinskiCompress(unsigned char *data, size_t data_size, size_t *compressed_size);
+
+#endif
