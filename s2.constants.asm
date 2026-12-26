@@ -345,8 +345,10 @@ DPLC_Address        = $3C
 
 ; ---------------------------------------------------------------------------
 ; Constants that can be used instead of hard-coded IDs for various things.
-; The "id" function allows to remove elements from an array/table without having
+; The "tblid" function allows to remove elements from an array/table without having
 ; to change the IDs everywhere in the code.
+; It is not named "id" because that name is the object ID field, and asl treats id(a1)
+; as a function call instead of the object offset.
 
 cur_zone_id := 0 ; the zone ID currently being declared
 cur_zone_str := "0" ; string representation of the above
@@ -419,45 +421,45 @@ ptrsize :=	1		; this is the size of a pointer (should be 1 if the ID is a multip
 idstart :=	0		; value to add to all IDs
 
 ; function using these variables
-id function ptr,((ptr-offset)/ptrsize+idstart)
+tblid function ptr,((ptr-offset)/ptrsize+idstart)
 
 ; V-Int routines
 offset :=	Vint_SwitchTbl
 ptrsize :=	1
 idstart :=	0
 
-VintID_Lag =		id(Vint_Lag_ptr) ; 0
-VintID_SEGA =		id(Vint_SEGA_ptr) ; 2
-VintID_Title =		id(Vint_Title_ptr) ; 4
-VintID_Unused6 =	id(Vint_Unused6_ptr) ; 6
-VintID_Level =		id(Vint_Level_ptr) ; 8
-VintID_S2SS =		id(Vint_S2SS_ptr) ; A
-VintID_TitleCard =	id(Vint_TitleCard_ptr) ; C
-VintID_UnusedE =	id(Vint_UnusedE_ptr) ; E
-VintID_Pause =		id(Vint_Pause_ptr) ; 10
-VintID_Fade =		id(Vint_Fade_ptr) ; 12
-VintID_PCM =		id(Vint_PCM_ptr) ; 14
-VintID_Menu =		id(Vint_Menu_ptr) ; 16
-VintID_Ending =		id(Vint_Ending_ptr) ; 18
-VintID_CtrlDMA =	id(Vint_CtrlDMA_ptr) ; 1A
-;VintID_SaveScreen =	id(VInt_SaveScreen_ptr) ; 1A
+VintID_Lag =		tblid(Vint_Lag_ptr) ; 0
+VintID_SEGA =		tblid(Vint_SEGA_ptr) ; 2
+VintID_Title =		tblid(Vint_Title_ptr) ; 4
+VintID_Unused6 =	tblid(Vint_Unused6_ptr) ; 6
+VintID_Level =		tblid(Vint_Level_ptr) ; 8
+VintID_S2SS =		tblid(Vint_S2SS_ptr) ; A
+VintID_TitleCard =	tblid(Vint_TitleCard_ptr) ; C
+VintID_UnusedE =	tblid(Vint_UnusedE_ptr) ; E
+VintID_Pause =		tblid(Vint_Pause_ptr) ; 10
+VintID_Fade =		tblid(Vint_Fade_ptr) ; 12
+VintID_PCM =		tblid(Vint_PCM_ptr) ; 14
+VintID_Menu =		tblid(Vint_Menu_ptr) ; 16
+VintID_Ending =		tblid(Vint_Ending_ptr) ; 18
+VintID_CtrlDMA =	tblid(Vint_CtrlDMA_ptr) ; 1A
+;VintID_SaveScreen =	tblid(VInt_SaveScreen_ptr) ; 1A
 
 ; Game modes
 offset :=	GameModesArray
 ptrsize :=	1
 idstart :=	0
 
-GameModeID_SegaScreen =		id(GameMode_SegaScreen) ; 0
-GameModeID_TitleScreen =	id(GameMode_TitleScreen) ; 4
-GameModeID_Demo =		id(GameMode_Demo) ; 8
-GameModeID_Level =		id(GameMode_Level) ; C
-GameModeID_SpecialStage =	id(GameMode_SpecialStage) ; 10
-GameModeID_ContinueScreen =	id(GameMode_ContinueScreen) ; 14
-GameModeID_2PResults =		id(GameMode_2PResults) ; 18
-GameModeID_2PLevelSelect =	id(GameMode_2PLevelSelect) ; 1C
-GameModeID_EndingSequence =	id(GameMode_EndingSequence) ; 20
-GameModeID_OptionsMenu =	id(GameMode_OptionsMenu) ; 24
-GameModeID_LevelSelect =	id(GameMode_LevelSelect) ; 28
+GameModeID_SegaScreen =		tblid(GameMode_SegaScreen) ; 0
+GameModeID_TitleScreen =	tblid(GameMode_TitleScreen) ; 4
+GameModeID_Demo =		tblid(GameMode_Demo) ; 8
+GameModeID_Level =		tblid(GameMode_Level) ; C
+GameModeID_SpecialStage =	tblid(GameMode_SpecialStage) ; 10
+GameModeID_ContinueScreen =	tblid(GameMode_ContinueScreen) ; 14
+GameModeID_2PResults =		tblid(GameMode_2PResults) ; 18
+GameModeID_2PLevelSelect =	tblid(GameMode_2PLevelSelect) ; 1C
+GameModeID_EndingSequence =	tblid(GameMode_EndingSequence) ; 20
+GameModeID_OptionsMenu =	tblid(GameMode_OptionsMenu) ; 24
+GameModeID_LevelSelect =	tblid(GameMode_LevelSelect) ; 28
 GameModeFlag_TitleCard =	7 ; flag bit
 GameModeID_TitleCard =		1<<GameModeFlag_TitleCard ; flag mask
 
@@ -466,231 +468,231 @@ offset :=	PalPointers
 ptrsize :=	8
 idstart :=	0
 
-PalID_SEGA =	id(PalPtr_SEGA) ; 0
-PalID_Title =	id(PalPtr_Title) ; 1
-PalID_MenuB =	id(PalPtr_MenuB) ; 2
-PalID_BGND =	id(PalPtr_BGND) ; 3
-PalID_EHZ =	id(PalPtr_EHZ) ; 4
-PalID_EHZ2 =	id(PalPtr_EHZ2) ; 5
-PalID_WZ =	id(PalPtr_WZ) ; 6
-PalID_EHZ3 =	id(PalPtr_EHZ3) ; 7
-PalID_MTZ =	id(PalPtr_MTZ) ; 8
-PalID_MTZ2 =	id(PalPtr_MTZ2) ; 9
-PalID_WFZ =	id(PalPtr_WFZ) ; A
-PalID_HTZ =	id(PalPtr_HTZ) ; B
-PalID_HPZ =	id(PalPtr_HPZ) ; C
-PalID_EHZ4 =	id(PalPtr_EHZ4) ; D
-PalID_OOZ =	id(PalPtr_OOZ) ; E
-PalID_MCZ =	id(PalPtr_MCZ) ; F
-PalID_CNZ =	id(PalPtr_CNZ) ; 10
-PalID_CPZ =	id(PalPtr_CPZ) ; 11
-PalID_DEZ =	id(PalPtr_DEZ) ; 12
-PalID_ARZ =	id(PalPtr_ARZ) ; 13
-PalID_SCZ =	id(PalPtr_SCZ) ; 14
-PalID_HPZ_U =	id(PalPtr_HPZ_U) ; 15
-PalID_CPZ_U =	id(PalPtr_CPZ_U) ; 16
-PalID_ARZ_U =	id(PalPtr_ARZ_U) ; 17
-PalID_SS =	id(PalPtr_SS) ; 18
-PalID_MCZ_B =	id(PalPtr_MCZ_B) ; 19
-PalID_CNZ_B =	id(PalPtr_CNZ_B) ; 1A
-PalID_SS1 =	id(PalPtr_SS1) ; 1B
-PalID_SS2 =	id(PalPtr_SS2) ; 1C
-PalID_SS3 =	id(PalPtr_SS3) ; 1D
-PalID_SS4 =	id(PalPtr_SS4) ; 1E
-PalID_SS5 =	id(PalPtr_SS5) ; 1F
-PalID_SS6 =	id(PalPtr_SS6) ; 20
-PalID_SS7 =	id(PalPtr_SS7) ; 21
-PalID_SS1_2p =	id(PalPtr_SS1_2p) ; 22
-PalID_SS2_2p =	id(PalPtr_SS2_2p) ; 23
-PalID_SS3_2p =	id(PalPtr_SS3_2p) ; 24
-PalID_OOZ_B =	id(PalPtr_OOZ_B) ; 25
-PalID_Menu =	id(PalPtr_Menu) ; 26
-PalID_Result =	id(PalPtr_Result) ; 27
-PalID_Knux =	id(PalPtr_Knux) ; 28
-PalID_CPZ_K_U =	id(PalPtr_CPZ_K_U) ; 29
-PalID_ARZ_K_U =	id(PalPtr_ARZ_K_U) ; 30
-PalID_SS_Knux =	id(PalPtr_SS_Knux)
+PalID_SEGA =	tblid(PalPtr_SEGA) ; 0
+PalID_Title =	tblid(PalPtr_Title) ; 1
+PalID_MenuB =	tblid(PalPtr_MenuB) ; 2
+PalID_BGND =	tblid(PalPtr_BGND) ; 3
+PalID_EHZ =	tblid(PalPtr_EHZ) ; 4
+PalID_EHZ2 =	tblid(PalPtr_EHZ2) ; 5
+PalID_WZ =	tblid(PalPtr_WZ) ; 6
+PalID_EHZ3 =	tblid(PalPtr_EHZ3) ; 7
+PalID_MTZ =	tblid(PalPtr_MTZ) ; 8
+PalID_MTZ2 =	tblid(PalPtr_MTZ2) ; 9
+PalID_WFZ =	tblid(PalPtr_WFZ) ; A
+PalID_HTZ =	tblid(PalPtr_HTZ) ; B
+PalID_HPZ =	tblid(PalPtr_HPZ) ; C
+PalID_EHZ4 =	tblid(PalPtr_EHZ4) ; D
+PalID_OOZ =	tblid(PalPtr_OOZ) ; E
+PalID_MCZ =	tblid(PalPtr_MCZ) ; F
+PalID_CNZ =	tblid(PalPtr_CNZ) ; 10
+PalID_CPZ =	tblid(PalPtr_CPZ) ; 11
+PalID_DEZ =	tblid(PalPtr_DEZ) ; 12
+PalID_ARZ =	tblid(PalPtr_ARZ) ; 13
+PalID_SCZ =	tblid(PalPtr_SCZ) ; 14
+PalID_HPZ_U =	tblid(PalPtr_HPZ_U) ; 15
+PalID_CPZ_U =	tblid(PalPtr_CPZ_U) ; 16
+PalID_ARZ_U =	tblid(PalPtr_ARZ_U) ; 17
+PalID_SS =	tblid(PalPtr_SS) ; 18
+PalID_MCZ_B =	tblid(PalPtr_MCZ_B) ; 19
+PalID_CNZ_B =	tblid(PalPtr_CNZ_B) ; 1A
+PalID_SS1 =	tblid(PalPtr_SS1) ; 1B
+PalID_SS2 =	tblid(PalPtr_SS2) ; 1C
+PalID_SS3 =	tblid(PalPtr_SS3) ; 1D
+PalID_SS4 =	tblid(PalPtr_SS4) ; 1E
+PalID_SS5 =	tblid(PalPtr_SS5) ; 1F
+PalID_SS6 =	tblid(PalPtr_SS6) ; 20
+PalID_SS7 =	tblid(PalPtr_SS7) ; 21
+PalID_SS1_2p =	tblid(PalPtr_SS1_2p) ; 22
+PalID_SS2_2p =	tblid(PalPtr_SS2_2p) ; 23
+PalID_SS3_2p =	tblid(PalPtr_SS3_2p) ; 24
+PalID_OOZ_B =	tblid(PalPtr_OOZ_B) ; 25
+PalID_Menu =	tblid(PalPtr_Menu) ; 26
+PalID_Result =	tblid(PalPtr_Result) ; 27
+PalID_Knux =	tblid(PalPtr_Knux) ; 28
+PalID_CPZ_K_U =	tblid(PalPtr_CPZ_K_U) ; 29
+PalID_ARZ_K_U =	tblid(PalPtr_ARZ_K_U) ; 30
+PalID_SS_Knux =	tblid(PalPtr_SS_Knux)
 
 ; PLC IDs
 offset :=	ArtLoadCues
 ptrsize :=	2
 idstart :=	0
 
-PLCID_Std1 =		id(PLCptr_Std1) ; 0
-PLCID_Std2 =		id(PLCptr_Std2) ; 1
-PLCID_StdWtr =		id(PLCptr_StdWtr) ; 2
-PLCID_GameOver =	id(PLCptr_GameOver) ; 3
-PLCID_Ehz1 =		id(PLCptr_Ehz1) ; 4
-PLCID_Ehz2 =		id(PLCptr_Ehz2) ; 5
-PLCID_Miles1up =	id(PLCptr_Miles1up) ; 6
-PLCID_MilesLife =	id(PLCptr_MilesLife) ; 7
-PLCID_Tails1up =	id(PLCptr_Tails1up) ; 8
-PLCID_TailsLife =	id(PLCptr_TailsLife) ; 9
-PLCID_Unused1 =		id(PLCptr_Unused1) ; A
-PLCID_Unused2 =		id(PLCptr_Unused2) ; B
-PLCID_Mtz1 =		id(PLCptr_Mtz1) ; C
-PLCID_Mtz2 =		id(PLCptr_Mtz2) ; D
-PLCID_Wfz1 =		id(PLCptr_Wfz1) ; 10
-PLCID_Wfz2 =		id(PLCptr_Wfz2) ; 11
-PLCID_Htz1 =		id(PLCptr_Htz1) ; 12
-PLCID_Htz2 =		id(PLCptr_Htz2) ; 13
-PLCID_Hpz1 =		id(PLCptr_Hpz1) ; 14
-PLCID_Hpz2 =		id(PLCptr_Hpz2) ; 15
-PLCID_Unused3 =		id(PLCptr_Unused3) ; 16
-PLCID_Unused4 =		id(PLCptr_Unused4) ; 17
-PLCID_Ooz1 =		id(PLCptr_Ooz1) ; 18
-PLCID_Ooz2 =		id(PLCptr_Ooz2) ; 19
-PLCID_Mcz1 =		id(PLCptr_Mcz1) ; 1A
-PLCID_Mcz2 =		id(PLCptr_Mcz2) ; 1B
-PLCID_Cnz1 =		id(PLCptr_Cnz1) ; 1C
-PLCID_Cnz2 =		id(PLCptr_Cnz2) ; 1D
-PLCID_Cpz1 =		id(PLCptr_Cpz1) ; 1E
-PLCID_Cpz2 =		id(PLCptr_Cpz2) ; 1F
-PLCID_Dez1 =		id(PLCptr_Dez1) ; 20
-PLCID_Dez2 =		id(PLCptr_Dez2) ; 21
-PLCID_Arz1 =		id(PLCptr_Arz1) ; 22
-PLCID_Arz2 =		id(PLCptr_Arz2) ; 23
-PLCID_Scz1 =		id(PLCptr_Scz1) ; 24
-PLCID_Scz2 =		id(PLCptr_Scz2) ; 25
-PLCID_Results =		id(PLCptr_Results) ; 26
-PLCID_Signpost =	id(PLCptr_Signpost) ; 27
-PLCID_CpzBoss =		id(PLCptr_CpzBoss) ; 28
-PLCID_EhzBoss =		id(PLCptr_EhzBoss) ; 29
-PLCID_HtzBoss =		id(PLCptr_HtzBoss) ; 2A
-PLCID_ArzBoss =		id(PLCptr_ArzBoss) ; 2B
-PLCID_MczBoss =		id(PLCptr_MczBoss) ; 2C
-PLCID_CnzBoss =		id(PLCptr_CnzBoss) ; 2D
-PLCID_MtzBoss =		id(PLCptr_MtzBoss) ; 2E
-PLCID_OozBoss =		id(PLCptr_OozBoss) ; 2F
-PLCID_FieryExplosion =	id(PLCptr_FieryExplosion) ; 30
-PLCID_DezBoss =		id(PLCptr_DezBoss) ; 31
-PLCID_EhzAnimals =	id(PLCptr_EhzAnimals) ; 32
-PLCID_MczAnimals =	id(PLCptr_MczAnimals) ; 33
-PLCID_HtzAnimals =	id(PLCptr_HtzAnimals) ; 34
-PLCID_MtzAnimals =	id(PLCptr_MtzAnimals) ; 34
-PLCID_WfzAnimals =	id(PLCptr_WfzAnimals) ; 34
-PLCID_DezAnimals =	id(PLCptr_DezAnimals) ; 35
-PLCID_HpzAnimals =	id(PLCptr_HpzAnimals) ; 36
-PLCID_OozAnimals =	id(PLCptr_OozAnimals) ; 37
-PLCID_SczAnimals =	id(PLCptr_SczAnimals) ; 38
-PLCID_CnzAnimals =	id(PLCptr_CnzAnimals) ; 39
-PLCID_CpzAnimals =	id(PLCptr_CpzAnimals) ; 3A
-PLCID_ArzAnimals =	id(PLCptr_ArzAnimals) ; 3B
-PLCID_SpecialStage =	id(PLCptr_SpecialStage) ; 3C
-PLCID_SpecStageBombs =	id(PLCptr_SpecStageBombs) ; 3D
-PLCID_WfzBoss =		id(PLCptr_WfzBoss) ; 3E
-PLCID_Tornado =		id(PLCptr_Tornado) ; 3F
-PLCID_Capsule =		id(PLCptr_Capsule) ; 40
-PLCID_Explosion =	id(PLCptr_Explosion) ; 41
-PLCID_ResultsTails =	id(PLCptr_ResultsTails) ; 42
-PLCID_KnucklesLife =	id(PLCptr_KnucklesLife)
-PLCID_Std2Knuckles =	id(PLCptr_Std2Knuckles)
-PLCID_ResultsKnuckles =	id(PLCptr_ResultsKnuckles)
-PLCID_SignpostKnuckles =	id(PLCptr_SignpostKnuckles)
-PLCID_TitleCard =	id(PLCptr_TitleCard)
-PLCID_SpecialStage_Knux =	id(PLCptr_SpecialStage_Knux) ; 3C
-PLCID_Std22P =		id(PLCptr_Std22P)
+PLCID_Std1 =		tblid(PLCptr_Std1) ; 0
+PLCID_Std2 =		tblid(PLCptr_Std2) ; 1
+PLCID_StdWtr =		tblid(PLCptr_StdWtr) ; 2
+PLCID_GameOver =	tblid(PLCptr_GameOver) ; 3
+PLCID_Ehz1 =		tblid(PLCptr_Ehz1) ; 4
+PLCID_Ehz2 =		tblid(PLCptr_Ehz2) ; 5
+PLCID_Miles1up =	tblid(PLCptr_Miles1up) ; 6
+PLCID_MilesLife =	tblid(PLCptr_MilesLife) ; 7
+PLCID_Tails1up =	tblid(PLCptr_Tails1up) ; 8
+PLCID_TailsLife =	tblid(PLCptr_TailsLife) ; 9
+PLCID_Unused1 =		tblid(PLCptr_Unused1) ; A
+PLCID_Unused2 =		tblid(PLCptr_Unused2) ; B
+PLCID_Mtz1 =		tblid(PLCptr_Mtz1) ; C
+PLCID_Mtz2 =		tblid(PLCptr_Mtz2) ; D
+PLCID_Wfz1 =		tblid(PLCptr_Wfz1) ; 10
+PLCID_Wfz2 =		tblid(PLCptr_Wfz2) ; 11
+PLCID_Htz1 =		tblid(PLCptr_Htz1) ; 12
+PLCID_Htz2 =		tblid(PLCptr_Htz2) ; 13
+PLCID_Hpz1 =		tblid(PLCptr_Hpz1) ; 14
+PLCID_Hpz2 =		tblid(PLCptr_Hpz2) ; 15
+PLCID_Unused3 =		tblid(PLCptr_Unused3) ; 16
+PLCID_Unused4 =		tblid(PLCptr_Unused4) ; 17
+PLCID_Ooz1 =		tblid(PLCptr_Ooz1) ; 18
+PLCID_Ooz2 =		tblid(PLCptr_Ooz2) ; 19
+PLCID_Mcz1 =		tblid(PLCptr_Mcz1) ; 1A
+PLCID_Mcz2 =		tblid(PLCptr_Mcz2) ; 1B
+PLCID_Cnz1 =		tblid(PLCptr_Cnz1) ; 1C
+PLCID_Cnz2 =		tblid(PLCptr_Cnz2) ; 1D
+PLCID_Cpz1 =		tblid(PLCptr_Cpz1) ; 1E
+PLCID_Cpz2 =		tblid(PLCptr_Cpz2) ; 1F
+PLCID_Dez1 =		tblid(PLCptr_Dez1) ; 20
+PLCID_Dez2 =		tblid(PLCptr_Dez2) ; 21
+PLCID_Arz1 =		tblid(PLCptr_Arz1) ; 22
+PLCID_Arz2 =		tblid(PLCptr_Arz2) ; 23
+PLCID_Scz1 =		tblid(PLCptr_Scz1) ; 24
+PLCID_Scz2 =		tblid(PLCptr_Scz2) ; 25
+PLCID_Results =		tblid(PLCptr_Results) ; 26
+PLCID_Signpost =	tblid(PLCptr_Signpost) ; 27
+PLCID_CpzBoss =		tblid(PLCptr_CpzBoss) ; 28
+PLCID_EhzBoss =		tblid(PLCptr_EhzBoss) ; 29
+PLCID_HtzBoss =		tblid(PLCptr_HtzBoss) ; 2A
+PLCID_ArzBoss =		tblid(PLCptr_ArzBoss) ; 2B
+PLCID_MczBoss =		tblid(PLCptr_MczBoss) ; 2C
+PLCID_CnzBoss =		tblid(PLCptr_CnzBoss) ; 2D
+PLCID_MtzBoss =		tblid(PLCptr_MtzBoss) ; 2E
+PLCID_OozBoss =		tblid(PLCptr_OozBoss) ; 2F
+PLCID_FieryExplosion =	tblid(PLCptr_FieryExplosion) ; 30
+PLCID_DezBoss =		tblid(PLCptr_DezBoss) ; 31
+PLCID_EhzAnimals =	tblid(PLCptr_EhzAnimals) ; 32
+PLCID_MczAnimals =	tblid(PLCptr_MczAnimals) ; 33
+PLCID_HtzAnimals =	tblid(PLCptr_HtzAnimals) ; 34
+PLCID_MtzAnimals =	tblid(PLCptr_MtzAnimals) ; 34
+PLCID_WfzAnimals =	tblid(PLCptr_WfzAnimals) ; 34
+PLCID_DezAnimals =	tblid(PLCptr_DezAnimals) ; 35
+PLCID_HpzAnimals =	tblid(PLCptr_HpzAnimals) ; 36
+PLCID_OozAnimals =	tblid(PLCptr_OozAnimals) ; 37
+PLCID_SczAnimals =	tblid(PLCptr_SczAnimals) ; 38
+PLCID_CnzAnimals =	tblid(PLCptr_CnzAnimals) ; 39
+PLCID_CpzAnimals =	tblid(PLCptr_CpzAnimals) ; 3A
+PLCID_ArzAnimals =	tblid(PLCptr_ArzAnimals) ; 3B
+PLCID_SpecialStage =	tblid(PLCptr_SpecialStage) ; 3C
+PLCID_SpecStageBombs =	tblid(PLCptr_SpecStageBombs) ; 3D
+PLCID_WfzBoss =		tblid(PLCptr_WfzBoss) ; 3E
+PLCID_Tornado =		tblid(PLCptr_Tornado) ; 3F
+PLCID_Capsule =		tblid(PLCptr_Capsule) ; 40
+PLCID_Explosion =	tblid(PLCptr_Explosion) ; 41
+PLCID_ResultsTails =	tblid(PLCptr_ResultsTails) ; 42
+PLCID_KnucklesLife =	tblid(PLCptr_KnucklesLife)
+PLCID_Std2Knuckles =	tblid(PLCptr_Std2Knuckles)
+PLCID_ResultsKnuckles =	tblid(PLCptr_ResultsKnuckles)
+PLCID_SignpostKnuckles =	tblid(PLCptr_SignpostKnuckles)
+PLCID_TitleCard =	tblid(PLCptr_TitleCard)
+PLCID_SpecialStage_Knux =	tblid(PLCptr_SpecialStage_Knux) ; 3C
+PLCID_Std22P =		tblid(PLCptr_Std22P)
 
 ; 2P VS results screens
 offset := TwoPlayerResultsPointers
 ptrsize := 8
 idstart := 0
 
-VsRSID_Act =	id(VsResultsScreen_Act)		; 0
-VsRSID_Zone =	id(VsResultsScreen_Zone)	; 1
-VsRSID_Game =	id(VsResultsScreen_Game)	; 2
-VsRSID_SS =	id(VsResultsScreen_SS)		; 3
-VsRSID_SSZone =	id(VsResultsScreen_SSZone)	; 4
+VsRSID_Act =	tblid(VsResultsScreen_Act)		; 0
+VsRSID_Zone =	tblid(VsResultsScreen_Zone)	; 1
+VsRSID_Game =	tblid(VsResultsScreen_Game)	; 2
+VsRSID_SS =	tblid(VsResultsScreen_SS)		; 3
+VsRSID_SSZone =	tblid(VsResultsScreen_SSZone)	; 4
 
 ; Animation IDs
 offset :=	SonicAniData
 ptrsize :=	2
 idstart :=	0
 
-AniIDSonAni_Walk			= id(SonAni_Walk_ptr)			;  0 ;   0
-AniIDSonAni_Run				= id(SonAni_Run_ptr)			;  1 ;   1
-AniIDSonAni_Roll			= id(SonAni_Roll_ptr)			;  2 ;   2
-AniIDSonAni_Roll2			= id(SonAni_Roll2_ptr)			;  3 ;   3
-AniIDSonAni_Push			= id(SonAni_Push_ptr)			;  4 ;   4
-AniIDSonAni_Wait			= id(SonAni_Wait_ptr)			;  5 ;   5
-AniIDSonAni_Balance			= id(SonAni_Balance_ptr)		;  6 ;   6
-AniIDSonAni_LookUp			= id(SonAni_LookUp_ptr)			;  7 ;   7
-AniIDSonAni_Duck			= id(SonAni_Duck_ptr)			;  8 ;   8
-AniIDSonAni_Spindash		= id(SonAni_Spindash_ptr)		;  9 ;   9
-AniIDSonAni_Blink			= id(SonAni_Blink_ptr)			; 10 ;  $A
-AniIDSonAni_GetUp			= id(SonAni_GetUp_ptr)			; 11 ;  $B
-AniIDSonAni_Balance2		= id(SonAni_Balance2_ptr)		; 12 ;  $C
-AniIDSonAni_Stop			= id(SonAni_Stop_ptr)			; 13 ;  $D
-AniIDSonAni_Float			= id(SonAni_Float_ptr)			; 14 ;  $E
-AniIDSonAni_Float2			= id(SonAni_Float2_ptr)			; 15 ;  $F
-AniIDSonAni_Spring			= id(SonAni_Spring_ptr)			; 16 ; $10
-AniIDSonAni_Hang			= id(SonAni_Hang_ptr)			; 17 ; $11
-AniIDSonAni_Dash2			= id(SonAni_Dash2_ptr)			; 18 ; $12
-AniIDSonAni_Dash3			= id(SonAni_Dash3_ptr)			; 19 ; $13
-AniIDSonAni_Hang2			= id(SonAni_Hang2_ptr)			; 20 ; $14
-AniIDSonAni_Bubble			= id(SonAni_Bubble_ptr)			; 21 ; $15
-AniIDSonAni_DeathBW			= id(SonAni_DeathBW_ptr)		; 22 ; $16
-AniIDSonAni_Drown			= id(SonAni_Drown_ptr)			; 23 ; $17
-AniIDSonAni_Death			= id(SonAni_Death_ptr)			; 24 ; $18
-AniIDSonAni_Hurt			= id(SonAni_Hurt_ptr)			; 25 ; $19
-AniIDSonAni_Hurt2			= id(SonAni_Hurt2_ptr)			; 26 ; $1A
-AniIDSonAni_Slide			= id(SonAni_Slide_ptr)			; 27 ; $1B
-AniIDSonAni_Blank			= id(SonAni_Blank_ptr)			; 28 ; $1C
-AniIDSonAni_Balance3		= id(SonAni_Balance3_ptr)		; 29 ; $1D
-AniIDSonAni_Balance4		= id(SonAni_Balance4_ptr)		; 30 ; $1E
-AniIDSupSonAni_Transform	= id(SupSonAni_Transform_ptr)	; 31 ; $1F
-AniIDSonAni_Lying			= id(SonAni_Lying_ptr)			; 32 ; $20
-AniIDSonAni_LieDown			= id(SonAni_LieDown_ptr)		; 33 ; $21
-AniIDSonAni_PeelOut			= id(SonAni_PeelOut_ptr)
-AniIDSonAni_DropDash		= id(SonAni_DropDash_ptr)
+AniIDSonAni_Walk			= tblid(SonAni_Walk_ptr)			;  0 ;   0
+AniIDSonAni_Run				= tblid(SonAni_Run_ptr)			;  1 ;   1
+AniIDSonAni_Roll			= tblid(SonAni_Roll_ptr)			;  2 ;   2
+AniIDSonAni_Roll2			= tblid(SonAni_Roll2_ptr)			;  3 ;   3
+AniIDSonAni_Push			= tblid(SonAni_Push_ptr)			;  4 ;   4
+AniIDSonAni_Wait			= tblid(SonAni_Wait_ptr)			;  5 ;   5
+AniIDSonAni_Balance			= tblid(SonAni_Balance_ptr)		;  6 ;   6
+AniIDSonAni_LookUp			= tblid(SonAni_LookUp_ptr)			;  7 ;   7
+AniIDSonAni_Duck			= tblid(SonAni_Duck_ptr)			;  8 ;   8
+AniIDSonAni_Spindash		= tblid(SonAni_Spindash_ptr)		;  9 ;   9
+AniIDSonAni_Blink			= tblid(SonAni_Blink_ptr)			; 10 ;  $A
+AniIDSonAni_GetUp			= tblid(SonAni_GetUp_ptr)			; 11 ;  $B
+AniIDSonAni_Balance2		= tblid(SonAni_Balance2_ptr)		; 12 ;  $C
+AniIDSonAni_Stop			= tblid(SonAni_Stop_ptr)			; 13 ;  $D
+AniIDSonAni_Float			= tblid(SonAni_Float_ptr)			; 14 ;  $E
+AniIDSonAni_Float2			= tblid(SonAni_Float2_ptr)			; 15 ;  $F
+AniIDSonAni_Spring			= tblid(SonAni_Spring_ptr)			; 16 ; $10
+AniIDSonAni_Hang			= tblid(SonAni_Hang_ptr)			; 17 ; $11
+AniIDSonAni_Dash2			= tblid(SonAni_Dash2_ptr)			; 18 ; $12
+AniIDSonAni_Dash3			= tblid(SonAni_Dash3_ptr)			; 19 ; $13
+AniIDSonAni_Hang2			= tblid(SonAni_Hang2_ptr)			; 20 ; $14
+AniIDSonAni_Bubble			= tblid(SonAni_Bubble_ptr)			; 21 ; $15
+AniIDSonAni_DeathBW			= tblid(SonAni_DeathBW_ptr)		; 22 ; $16
+AniIDSonAni_Drown			= tblid(SonAni_Drown_ptr)			; 23 ; $17
+AniIDSonAni_Death			= tblid(SonAni_Death_ptr)			; 24 ; $18
+AniIDSonAni_Hurt			= tblid(SonAni_Hurt_ptr)			; 25 ; $19
+AniIDSonAni_Hurt2			= tblid(SonAni_Hurt2_ptr)			; 26 ; $1A
+AniIDSonAni_Slide			= tblid(SonAni_Slide_ptr)			; 27 ; $1B
+AniIDSonAni_Blank			= tblid(SonAni_Blank_ptr)			; 28 ; $1C
+AniIDSonAni_Balance3		= tblid(SonAni_Balance3_ptr)		; 29 ; $1D
+AniIDSonAni_Balance4		= tblid(SonAni_Balance4_ptr)		; 30 ; $1E
+AniIDSupSonAni_Transform	= tblid(SupSonAni_Transform_ptr)	; 31 ; $1F
+AniIDSonAni_Lying			= tblid(SonAni_Lying_ptr)			; 32 ; $20
+AniIDSonAni_LieDown			= tblid(SonAni_LieDown_ptr)		; 33 ; $21
+AniIDSonAni_PeelOut			= tblid(SonAni_PeelOut_ptr)
+AniIDSonAni_DropDash		= tblid(SonAni_DropDash_ptr)
 
 
 offset :=	TailsAniData
 ptrsize :=	2
 idstart :=	0
 
-AniIDTailsAni_Walk			= id(TailsAni_Walk_ptr)			;  0 ;   0
-AniIDTailsAni_Run			= id(TailsAni_Run_ptr)			;  1 ;   1
-AniIDTailsAni_Roll			= id(TailsAni_Roll_ptr)			;  2 ;   2
-AniIDTailsAni_Roll2			= id(TailsAni_Roll2_ptr)		;  3 ;   3
-AniIDTailsAni_Push			= id(TailsAni_Push_ptr)			;  4 ;   4
-AniIDTailsAni_Wait			= id(TailsAni_Wait_ptr)			;  5 ;   5
-AniIDTailsAni_Balance		= id(TailsAni_Balance_ptr)		;  6 ;   6
-AniIDTailsAni_LookUp		= id(TailsAni_LookUp_ptr)		;  7 ;   7
-AniIDTailsAni_Duck			= id(TailsAni_Duck_ptr)			;  8 ;   8
-AniIDTailsAni_Spindash		= id(TailsAni_Spindash_ptr)		;  9 ;   9
-AniIDTailsAni_Dummy1		= id(TailsAni_Dummy1_ptr)		; 10 ;  $A
-AniIDTailsAni_Dummy2		= id(TailsAni_Dummy2_ptr)		; 11 ;  $B
-AniIDTailsAni_Dummy3		= id(TailsAni_Dummy3_ptr)		; 12 ;  $C
-AniIDTailsAni_Stop			= id(TailsAni_Stop_ptr)			; 13 ;  $D
-AniIDTailsAni_Float			= id(TailsAni_Float_ptr)		; 14 ;  $E
-AniIDTailsAni_Float2		= id(TailsAni_Float2_ptr)		; 15 ;  $F
-AniIDTailsAni_Spring		= id(TailsAni_Spring_ptr)		; 16 ; $10
-AniIDTailsAni_Hang			= id(TailsAni_Hang_ptr)			; 17 ; $11
-AniIDTailsAni_Blink			= id(TailsAni_Blink_ptr)		; 18 ; $12
-AniIDTailsAni_Blink2		= id(TailsAni_Blink2_ptr)		; 19 ; $13
-AniIDTailsAni_Hang2			= id(TailsAni_Hang2_ptr)		; 20 ; $14
-AniIDTailsAni_Bubble		= id(TailsAni_Bubble_ptr)		; 21 ; $15
-AniIDTailsAni_DeathBW		= id(TailsAni_DeathBW_ptr)		; 22 ; $16
-AniIDTailsAni_Drown			= id(TailsAni_Drown_ptr)		; 23 ; $17
-AniIDTailsAni_Death			= id(TailsAni_Death_ptr)		; 24 ; $18
-AniIDTailsAni_Hurt			= id(TailsAni_Hurt_ptr)			; 25 ; $19
-AniIDTailsAni_Hurt2			= id(TailsAni_Hurt2_ptr)		; 26 ; $1A
-AniIDTailsAni_Slide			= id(TailsAni_Slide_ptr)		; 27 ; $1B
-AniIDTailsAni_Blank			= id(TailsAni_Blank_ptr)		; 28 ; $1C
-AniIDTailsAni_Dummy4		= id(TailsAni_Dummy4_ptr)		; 29 ; $1D
-AniIDTailsAni_Dummy5		= id(TailsAni_Dummy5_ptr)		; 30 ; $1E
-AniIDTailsAni_HaulAss		= id(TailsAni_HaulAss_ptr)		; 31 ; $1F
-AniIDTailsAni_Fly			= id(TailsAni_Fly_ptr)			; 32 ; $20
-AniIDTailsAni_FlyTired		= id(TailsAni_FlyTired_ptr)
-AniIDTailsAni_FlyCarry		= id(TailsAni_FlyCarry_ptr)
-AniIDTailsAni_FlyCarryUp	= id(TailsAni_FlyCarryUp_ptr)
-AniIDTailsAni_FlyCarryTired	= id(TailsAni_FlyCarryTired_ptr)
-AniIDTailsAni_Swim			= id(TailsAni_Swim_ptr)
-AniIDTailsAni_SwimFast		= id(TailsAni_SwimFast_ptr)
-AniIDTailsAni_SwimTired		= id(TailsAni_SwimTired_ptr)
-AniIDTailsAni_SwimCarry		= id(TailsAni_SwimCarry_ptr)
-AniIDTailsAni_Transform		= id(TailsAni_Transform_ptr)
+AniIDTailsAni_Walk			= tblid(TailsAni_Walk_ptr)			;  0 ;   0
+AniIDTailsAni_Run			= tblid(TailsAni_Run_ptr)			;  1 ;   1
+AniIDTailsAni_Roll			= tblid(TailsAni_Roll_ptr)			;  2 ;   2
+AniIDTailsAni_Roll2			= tblid(TailsAni_Roll2_ptr)		;  3 ;   3
+AniIDTailsAni_Push			= tblid(TailsAni_Push_ptr)			;  4 ;   4
+AniIDTailsAni_Wait			= tblid(TailsAni_Wait_ptr)			;  5 ;   5
+AniIDTailsAni_Balance		= tblid(TailsAni_Balance_ptr)		;  6 ;   6
+AniIDTailsAni_LookUp		= tblid(TailsAni_LookUp_ptr)		;  7 ;   7
+AniIDTailsAni_Duck			= tblid(TailsAni_Duck_ptr)			;  8 ;   8
+AniIDTailsAni_Spindash		= tblid(TailsAni_Spindash_ptr)		;  9 ;   9
+AniIDTailsAni_Dummy1		= tblid(TailsAni_Dummy1_ptr)		; 10 ;  $A
+AniIDTailsAni_Dummy2		= tblid(TailsAni_Dummy2_ptr)		; 11 ;  $B
+AniIDTailsAni_Dummy3		= tblid(TailsAni_Dummy3_ptr)		; 12 ;  $C
+AniIDTailsAni_Stop			= tblid(TailsAni_Stop_ptr)			; 13 ;  $D
+AniIDTailsAni_Float			= tblid(TailsAni_Float_ptr)		; 14 ;  $E
+AniIDTailsAni_Float2		= tblid(TailsAni_Float2_ptr)		; 15 ;  $F
+AniIDTailsAni_Spring		= tblid(TailsAni_Spring_ptr)		; 16 ; $10
+AniIDTailsAni_Hang			= tblid(TailsAni_Hang_ptr)			; 17 ; $11
+AniIDTailsAni_Blink			= tblid(TailsAni_Blink_ptr)		; 18 ; $12
+AniIDTailsAni_Blink2		= tblid(TailsAni_Blink2_ptr)		; 19 ; $13
+AniIDTailsAni_Hang2			= tblid(TailsAni_Hang2_ptr)		; 20 ; $14
+AniIDTailsAni_Bubble		= tblid(TailsAni_Bubble_ptr)		; 21 ; $15
+AniIDTailsAni_DeathBW		= tblid(TailsAni_DeathBW_ptr)		; 22 ; $16
+AniIDTailsAni_Drown			= tblid(TailsAni_Drown_ptr)		; 23 ; $17
+AniIDTailsAni_Death			= tblid(TailsAni_Death_ptr)		; 24 ; $18
+AniIDTailsAni_Hurt			= tblid(TailsAni_Hurt_ptr)			; 25 ; $19
+AniIDTailsAni_Hurt2			= tblid(TailsAni_Hurt2_ptr)		; 26 ; $1A
+AniIDTailsAni_Slide			= tblid(TailsAni_Slide_ptr)		; 27 ; $1B
+AniIDTailsAni_Blank			= tblid(TailsAni_Blank_ptr)		; 28 ; $1C
+AniIDTailsAni_Dummy4		= tblid(TailsAni_Dummy4_ptr)		; 29 ; $1D
+AniIDTailsAni_Dummy5		= tblid(TailsAni_Dummy5_ptr)		; 30 ; $1E
+AniIDTailsAni_HaulAss		= tblid(TailsAni_HaulAss_ptr)		; 31 ; $1F
+AniIDTailsAni_Fly			= tblid(TailsAni_Fly_ptr)			; 32 ; $20
+AniIDTailsAni_FlyTired		= tblid(TailsAni_FlyTired_ptr)
+AniIDTailsAni_FlyCarry		= tblid(TailsAni_FlyCarry_ptr)
+AniIDTailsAni_FlyCarryUp	= tblid(TailsAni_FlyCarryUp_ptr)
+AniIDTailsAni_FlyCarryTired	= tblid(TailsAni_FlyCarryTired_ptr)
+AniIDTailsAni_Swim			= tblid(TailsAni_Swim_ptr)
+AniIDTailsAni_SwimFast		= tblid(TailsAni_SwimFast_ptr)
+AniIDTailsAni_SwimTired		= tblid(TailsAni_SwimTired_ptr)
+AniIDTailsAni_SwimCarry		= tblid(TailsAni_SwimCarry_ptr)
+AniIDTailsAni_Transform		= tblid(TailsAni_Transform_ptr)
 
 ; Other sizes
 palette_line_size =	$10*2	; 16 word entries
@@ -1714,6 +1716,24 @@ CutScene:
 				ds.b object_size
 EndSeq_Object_RAM_End:
 
+	; asl nests every PHASE, while the Windows asw build leaves the load address
+	; at 0 after a single DEPHASE. Unwind the whole stack so the ROM image is
+	; written at address 0. Extra DEPHASE is accepted by asw.
+	dephase
+	dephase
+	dephase
+	dephase
+	dephase
+	dephase
+	dephase
+	dephase
+	dephase
+	dephase
+	dephase
+	dephase
+	dephase
+	dephase
+	dephase
 	dephase		; Stop pretending
 
 	!org	0	; Reset the program counter

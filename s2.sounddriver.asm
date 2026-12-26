@@ -3521,37 +3521,37 @@ idstart :=	80h
 ; note: +20h means uncompressed, here
 ; +40h is a flag that forces PAL mode off when set
 
-zMusIDPtr_2PResult:	db	id(MusPtr_2PResult)	; 92
-zMusIDPtr_EHZ:		db	id(MusPtr_EHZ)		; 81
-zMusIDPtr_MCZ_2P:	db	id(MusPtr_MCZ_2P)	; 85
-zMusIDPtr_OOZ:		db	id(MusPtr_OOZ)		; 8F
-zMusIDPtr_MTZ:		db	id(MusPtr_MTZ)		; 82
-zMusIDPtr_HTZ:		db	id(MusPtr_HTZ)		; 94
-zMusIDPtr_ARZ:		db	id(MusPtr_ARZ)		; 86
-zMusIDPtr_CNZ_2P:	db	id(MusPtr_CNZ_2P)	; 80
-zMusIDPtr_CNZ:		db	id(MusPtr_CNZ)		; 83
-zMusIDPtr_DEZ:		db	id(MusPtr_DEZ)		; 87
-zMusIDPtr_MCZ:		db	id(MusPtr_MCZ)		; 84
-zMusIDPtr_EHZ_2P:	db	id(MusPtr_EHZ_2P)	; 91
-zMusIDPtr_SCZ:		db	id(MusPtr_SCZ)		; 8E
-zMusIDPtr_CPZ:		db	id(MusPtr_CPZ)		; 8C
-zMusIDPtr_WFZ:		db	id(MusPtr_WFZ)		; 90
-zMusIDPtr_HPZ:		db	id(MusPtr_HPZ)		; 9B
-zMusIDPtr_Options:	db	id(MusPtr_Options)	; 89
-zMusIDPtr_SpecStage:	db	id(MusPtr_SpecStage)	; 88
-zMusIDPtr_Boss:		db	id(MusPtr_Boss)		; 8D
-zMusIDPtr_EndBoss:	db	id(MusPtr_EndBoss)	; 8B
-zMusIDPtr_Ending:	db	id(MusPtr_Ending)	; 8A
-zMusIDPtr_SuperSonic:	db	id(MusPtr_SuperSonic)	; 93
-zMusIDPtr_Invincible:	db	id(MusPtr_Invincible)	; 99
-zMusIDPtr_ExtraLife:	db	id(MusPtr_ExtraLife)+20h; B5
-zMusIDPtr_Title:	db	id(MusPtr_Title)	; 96
-zMusIDPtr_EndLevel:	db	id(MusPtr_EndLevel)	; 97
-zMusIDPtr_GameOver:	db	id(MusPtr_GameOver)+20h	; B8
+zMusIDPtr_2PResult:	db	tblid(MusPtr_2PResult)	; 92
+zMusIDPtr_EHZ:		db	tblid(MusPtr_EHZ)		; 81
+zMusIDPtr_MCZ_2P:	db	tblid(MusPtr_MCZ_2P)	; 85
+zMusIDPtr_OOZ:		db	tblid(MusPtr_OOZ)		; 8F
+zMusIDPtr_MTZ:		db	tblid(MusPtr_MTZ)		; 82
+zMusIDPtr_HTZ:		db	tblid(MusPtr_HTZ)		; 94
+zMusIDPtr_ARZ:		db	tblid(MusPtr_ARZ)		; 86
+zMusIDPtr_CNZ_2P:	db	tblid(MusPtr_CNZ_2P)	; 80
+zMusIDPtr_CNZ:		db	tblid(MusPtr_CNZ)		; 83
+zMusIDPtr_DEZ:		db	tblid(MusPtr_DEZ)		; 87
+zMusIDPtr_MCZ:		db	tblid(MusPtr_MCZ)		; 84
+zMusIDPtr_EHZ_2P:	db	tblid(MusPtr_EHZ_2P)	; 91
+zMusIDPtr_SCZ:		db	tblid(MusPtr_SCZ)		; 8E
+zMusIDPtr_CPZ:		db	tblid(MusPtr_CPZ)		; 8C
+zMusIDPtr_WFZ:		db	tblid(MusPtr_WFZ)		; 90
+zMusIDPtr_HPZ:		db	tblid(MusPtr_HPZ)		; 9B
+zMusIDPtr_Options:	db	tblid(MusPtr_Options)	; 89
+zMusIDPtr_SpecStage:	db	tblid(MusPtr_SpecStage)	; 88
+zMusIDPtr_Boss:		db	tblid(MusPtr_Boss)		; 8D
+zMusIDPtr_EndBoss:	db	tblid(MusPtr_EndBoss)	; 8B
+zMusIDPtr_Ending:	db	tblid(MusPtr_Ending)	; 8A
+zMusIDPtr_SuperSonic:	db	tblid(MusPtr_SuperSonic)	; 93
+zMusIDPtr_Invincible:	db	tblid(MusPtr_Invincible)	; 99
+zMusIDPtr_ExtraLife:	db	tblid(MusPtr_ExtraLife)+20h; B5
+zMusIDPtr_Title:	db	tblid(MusPtr_Title)	; 96
+zMusIDPtr_EndLevel:	db	tblid(MusPtr_EndLevel)	; 97
+zMusIDPtr_GameOver:	db	tblid(MusPtr_GameOver)+20h	; B8
 zMusIDPtr_Continue:	db	(MusPtr_Continue-MusicPoint1)/ptrsize	; 0
-zMusIDPtr_Emerald:	db	id(MusPtr_Emerald)+20h	; BA
-zMusIDPtr_Credits:	db	id(MusPtr_Credits)+20h	; BD
-zMusIDPtr_Countdown:	db	id(MusPtr_Drowning)+40h	; DC
+zMusIDPtr_Emerald:	db	tblid(MusPtr_Emerald)+20h	; BA
+zMusIDPtr_Credits:	db	tblid(MusPtr_Credits)+20h	; BD
+zMusIDPtr_Countdown:	db	tblid(MusPtr_Drowning)+40h	; DC
 zMusIDPtr__End:
 
 ; Tempo with speed shoe tempo for each song
@@ -3608,23 +3608,23 @@ offset :=	zDACPtrTbl
 ptrsize :=	2+2
 idstart :=	81h
 
-	db	id(zDACPtr_Sample1),17h		; 81h
-	db	id(zDACPtr_Sample2),1		; 82h
-	db	id(zDACPtr_Sample3),6		; 83h
-	db	id(zDACPtr_Sample4),8		; 84h
-	db	id(zDACPtr_Sample5),1Bh		; 85h
-	db	id(zDACPtr_Sample6),0Ah		; 86h
-	db	id(zDACPtr_Sample7),1Bh		; 87h
-	db	id(zDACPtr_Sample5),12h		; 88h
-	db	id(zDACPtr_Sample5),15h		; 89h
-	db	id(zDACPtr_Sample5),1Ch		; 8Ah
-	db	id(zDACPtr_Sample5),1Dh		; 8Bh
-	db	id(zDACPtr_Sample6),2		; 8Ch
-	db	id(zDACPtr_Sample6),5		; 8Dh
-	db	id(zDACPtr_Sample6),8		; 8Eh
-	db	id(zDACPtr_Sample7),8		; 8Fh
-	db	id(zDACPtr_Sample7),0Bh		; 90h
-	db	id(zDACPtr_Sample7),12h		; 91h
+	db	tblid(zDACPtr_Sample1),17h		; 81h
+	db	tblid(zDACPtr_Sample2),1		; 82h
+	db	tblid(zDACPtr_Sample3),6		; 83h
+	db	tblid(zDACPtr_Sample4),8		; 84h
+	db	tblid(zDACPtr_Sample5),1Bh		; 85h
+	db	tblid(zDACPtr_Sample6),0Ah		; 86h
+	db	tblid(zDACPtr_Sample7),1Bh		; 87h
+	db	tblid(zDACPtr_Sample5),12h		; 88h
+	db	tblid(zDACPtr_Sample5),15h		; 89h
+	db	tblid(zDACPtr_Sample5),1Ch		; 8Ah
+	db	tblid(zDACPtr_Sample5),1Dh		; 8Bh
+	db	tblid(zDACPtr_Sample6),2		; 8Ch
+	db	tblid(zDACPtr_Sample6),5		; 8Dh
+	db	tblid(zDACPtr_Sample6),8		; 8Eh
+	db	tblid(zDACPtr_Sample7),8		; 8Fh
+	db	tblid(zDACPtr_Sample7),0Bh		; 90h
+	db	tblid(zDACPtr_Sample7),12h		; 91h
 
 ; ||||||||||||||| S U B	R O U T	I N E |||||||||||||||||||||||||||||||||||||||
 

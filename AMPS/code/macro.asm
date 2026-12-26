@@ -643,5 +643,16 @@ asdata		macro count, byte
     endm
 ; ---------------------------------------------------------------------------
 
+	; AMPS leaves one PHASE active per equate block. asw still emits the ROM at
+	; load address 0 after the final PHASE 0, but asl writes the .p image at the
+	; unphased load address. Unwind those phases and place the ROM at 0.
+	dephase
+	dephase
+	dephase
+	dephase
+	dephase
+	dephase
+	dephase
+	dephase
+	dephase
 	!org 0
-	phase 0

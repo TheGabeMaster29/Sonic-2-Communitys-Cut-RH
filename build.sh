@@ -4,7 +4,7 @@
 
 if [[ ! -f bin/s2p2bin ]]; then
 	echo "Compiling s2p2bin..."
-	gcc -std=c99 -O2 -s -fno-ident -flto -o bin/s2p2bin build_source/s2p2bin/s2p2bin.c build_source/s2p2bin/lz_comp2/LZSS.c build_source/s2p2bin/clownlzss/common.c build_source/s2p2bin/clownlzss/memory_stream.c build_source/s2p2bin/clownlzss/saxman.c &> /dev/null
+	gcc -std=c99 -O2 -s -fno-ident -flto -o bin/s2p2bin build_source/s2p2bin/s2p2bin.c build_source/s2p2bin/kosinski.c build_source/s2p2bin/lz_comp2/LZSS.c build_source/s2p2bin/clownlzss/common.c build_source/s2p2bin/clownlzss/memory_stream.c build_source/s2p2bin/clownlzss/saxman.c &> /dev/null
 fi
 
 if [[ ! -f bin/fixpointer ]]; then
@@ -50,7 +50,9 @@ done
 
 echo Assembling...
 
-asl -xx -c $debug_syms $print_err -A -U -L $revision_override s2.asm
+# This source is maintained with asw, which treats symbols as case-insensitive.
+# asl needs the same behavior; -U makes hundreds of existing labels undefined.
+asl -xx -c $debug_syms $print_err -A -L $revision_override s2.asm
 
 if [[ ! -f s2.p ]]; then
 	echo
@@ -65,7 +67,16 @@ if [[ ! -f s2.p ]]; then
 fi
 
 [[ -f s2.p ]] && bin/s2p2bin $s2p2bin_args s2.p s2built.bin s2.h
-[[ -f s2built.bin ]] && bin/fixpointer s2.h s2built.bin   off_3A294 MapRUnc_Sonic \$2D 0 4   word_728C_user Obj5F_MapUnc_7240 2 2 1
+[[ -f s2built.bin ]] && bin/fixpointer s2.h s2built.bin   off_3A294 MapRUnc_Sonic \$2D 0 4   word_728C_user Obj_EndingController_MapUnc_7240 2 2 1
+# The unpadded image ends at $200D61. BlastEm stays on a black screen with
+# that header end, and boots once the ROM is extended so the header end is
+# $20FFFF.
+if [[ -f s2built.bin ]]; then
+	rom_size=$(stat -c%s s2built.bin)
+	if (( rom_size < 0x210000 )); then
+		dd if=/dev/zero bs=1 count=$((0x210000 - rom_size)) status=none | tr '\0' '\377' >> s2built.bin
+	fi
+fi
 [[ -f s2built.bin ]] && bin/fixheader s2built.bin
 
 if [[ -f s2.log ]]; then
